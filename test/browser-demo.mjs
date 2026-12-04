@@ -1,0 +1,92 @@
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+import {mkdtemp,readFile,rm} from 'node:fs/promises';
+import {once} from 'node:events';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+const base=process.env.CRM_DEMO_BASE || 'http://127.0.0.1:4175/';
+const chrome=process.env.CRM_CHROME;
+if(!chrome)throw Error('Set CRM_CHROME to the local Chrome executable.');
+const sleep=ms=>new Promise(ok=>setTimeout(ok,ms));
+const until=async(fn,label)=>{for(let i=0;i<100;i++){try{const out=await fn();if(out)return out;}catch{}await sleep(80);}throw Error('Timed out: '+label);};
+const profile=await mkdtemp(join(tmpdir(),'crm-chrome-'));
+const child=spawn(chrome,['--headless=new','--remote-debugging-port=0','--no-first-run','--no-default-browser-check','--disable-background-networking','--disable-sync','--disable-component-update','--disable-default-apps','--no-proxy-server','--user-data-dir='+profile,'about:blank'],{windowsHide:true,stdio:'ignore'});
+let ws;
+try{
+ const port=await until(async()=>(await readFile(join(profile,'DevToolsActivePort'),'utf8')).split(/\r?\n/)[0],'Chrome');
+ const tab=await until(async()=>(await(await fetch('http://127.0.0.1:'+port+'/json/list')).json()).find(t=>t.type==='page'),'Chrome test tab');
+ ws=new WebSocket(tab.webSocketDebuggerUrl);await once(ws,'open');
+ const pending=new Map(),exceptions=[],badHttp=[],consoleErrors=[];let seq=0;
+ const call=(method,params={})=>new Promise((ok,fail)=>{const id=++seq;pending.set(id,{ok,fail});ws.send(JSON.stringify({id,method,params}));});
+ ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.id){const p=pending.get(m.id);pending.delete(m.id);m.error?p.fail(new Error(m.error.message)):p.ok(m.result);return;}
+  if(m.method==='Runtime.exceptionThrown')exceptions.push(m.params.exceptionDetails.exception?.description??m.params.exceptionDetails.text);
+  if(m.method==='Runtime.consoleAPICalled'&&m.params.type==='error')consoleErrors.push(m.params.args.map(a=>a.value??a.description).join(' '));
+  if(m.method==='Network.responseReceived'&&m.params.response.status>=400)badHttp.push(m.params.response.status+' '+m.params.response.url);
+ });
+ const ev=async expression=>{const r=await call('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description??r.exceptionDetails.text);return r.result.value;};
+ const check=async (expression,label)=>{await until(()=>ev(expression),label);};
+ const click=async selector=>check("(()=>{const e=document.querySelector("+JSON.stringify(selector)+");if(!e||e.disabled)return false;e.click();return true;})()",selector);
+ const textButton=async value=>check("(()=>{const e=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==="+JSON.stringify(value)+");if(!e||e.disabled)return false;e.click();return true;})()",value);
+ const field=async(selector,value)=>check("(()=>{const e=document.querySelector("+JSON.stringify(selector)+");if(!e)return false;e.value="+JSON.stringify(value)+";e.dispatchEvent(new Event('input',{bubbles:true}));return true;})()",selector);
+ const shown=s=>"document.body.innerText.includes("+JSON.stringify(s)+")";
+ await call('Runtime.enable');await call('Network.enable');await call('Page.enable');
+ const size=(width,height)=>call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});
+ await call('Page.addScriptToEvaluateOnNewDocument',{source:"const crmFetch=window.fetch.bind(window);window.fetch=(url,...rest)=>{if(url==='/api/workspace'&&!sessionStorage.getItem('qa-first-error')){sessionStorage.setItem('qa-first-error','1');return new Promise((_,reject)=>setTimeout(()=>reject(Error('Synthetic unavailable connection')),500));}return crmFetch(url,...rest);};"});
+ await size(1440,900);await call('Page.navigate',{url:base});
+ await check("document.querySelectorAll('.login .panel').length===1 && !!document.querySelector('.login footer .crm-language') && !document.querySelector('.login .promise')",'Single login card and language at bottom');
+ await check("(()=>{const a=document.querySelector('.login footer .crm-language').getBoundingClientRect(),b=document.querySelector('.demo-enter').getBoundingClientRect();return Math.abs(a.left+a.width/2-b.left-b.width/2)<1})()",'Login language centered under primary action');
+ const hoverStyle=async sel=>{
+  const q=JSON.stringify(sel);
+  const rect=await ev("(()=>{const r=document.querySelector("+q+").getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]})()");
+  await call('Input.dispatchMouseEvent',{type:'mouseMoved',x:rect[0],y:rect[1]});
+  await check("(()=>{const a=document.querySelector("+q+");return a.matches(':hover')&&getComputedStyle(a).boxShadow.includes('29, 78, 216')&&getComputedStyle(a).boxShadow.includes('7px')})()",'Blue hover '+sel);
+  return ev("getComputedStyle(document.querySelector("+q+")).boxShadow");
+ };
+ await hoverStyle('.login footer .crm-language');
+ await textButton('Enter demo workspace');await check(shown('Loading workspace...'),'Loading state');await check(shown('Could not reach the local CRM API.'),'Recoverable API error');
+ await textButton('Enter demo workspace');await check(shown('Customer overview'),'Overview');
+ await check("getComputedStyle(document.querySelector('.workspace-controls')).borderBlockStartWidth==='0px'",'No sidebar separator');
+ const langHover=await hoverStyle('.workspace-controls .crm-language');
+ const exitHover=await hoverStyle('.workspace-controls .demo-exit');
+ assert.equal(langHover,exitHover);
+ await size(1280,520);
+ for(const page of ['Overview','Follow-up queue','Customer activity','Follow-up rules']){
+  await textButton(page);
+  await check("document.querySelector('nav [aria-current=page]')?.textContent==="+JSON.stringify(page),'Active '+page);
+  await ev("window.scrollTo(0, document.body.scrollHeight)");
+  await check("(()=>{const a=document.querySelector('.workspace-controls .demo-exit'),l=document.querySelector('.workspace-controls .crm-language'),n=document.querySelector('nav');return a&&l&&a.getBoundingClientRect().bottom<=innerHeight&&a.getBoundingClientRect().top>=0&&l.getBoundingClientRect().top>=n.getBoundingClientRect().bottom})()",'Visible exit and lower language on '+page);
+  await click('.demo-exit');await check("!!document.querySelector('.demo-login-card')",'Exit from '+page);
+  await textButton('Enter demo workspace');await check(shown('Customer overview'),'Re-enter from '+page);
+ }
+ await size(1440,900);await ev("window.scrollTo(0,0)");
+ await click('[data-action="sara"]');await check(shown('Checkout unfinished for 48 hours'),'Checkout reason');
+ await check(shown('Check for checkout problems, then ask what blocked payment.'),'Next action');
+ await click('[data-action="log"]');await check(shown('Log manual follow-up'),'Manual form');
+ assert.equal(await ev("document.querySelector('.fq-form').checkValidity()"),false);
+ await click('.fq-form summary');await click('.fq-form [data-choice="Phone"]');await field('textarea[name=note]','QA: Call logged in the isolated presentation.');
+ await textButton('Save follow-up');await check(shown('Awaiting reply'),'Awaiting reply');
+ const outcome=async(name,key)=>{await click('[data-outcome-form] summary');await click('[data-outcome-form] [data-choice="'+name+'"]');await textButton('Save outcome');await check("fetch('/api/workspace').then(r=>r.json()).then(w=>!!w.cases.find(c=>c.id==='sara')?.events?.["+JSON.stringify(key)+"])",'Stored '+key);await check("!!document.querySelector('.fig-queue-page') && document.querySelector('[aria-busy=false]')!==null",'Queue settled after '+key);};
+ await outcome('Replied','reply');await check(shown('Replied'),'Replied');
+ await outcome('Returned to site','return');await check(shown('Returned to site'),'Returned');
+ await outcome('Purchased','purchase');await check("document.querySelector('[data-action=\"filter:Closed\"]')?.getAttribute('aria-pressed')==='true'",'Closed case');
+ await click('[data-action="filter:Report"]');await check(shown('QA: Call logged in the isolated presentation.'),'Report records');
+ await check(shown('timing does not show causation'),'Report attribution label');
+ await textButton('Customer activity');await check(shown('DEMO WORKSPACE DATA'),'Activity API data label');
+ await field('[data-activity-search]','unmatched fictitious search');await check(shown('No events match these filters.'),'Empty activity state');
+ await field('[data-activity-search]','Sara');await check(shown('Purchased'),'Saved purchase in activity');
+ await textButton('Follow-up rules');await check(shown('Saved changes apply to new events.'),'Live rules');
+ await click('[data-rule-id="cart"]');await click('[data-wait-step="up"]');assert.equal(await ev("document.querySelector('#ru-wait').value"),'73');
+ await textButton('Save rule');await check(shown('Rule saved. Applies to new events.'),'Rule persisted');
+ await click('.crm-language');await check("document.documentElement.dir==='rtl' && document.documentElement.lang==='fa'",'Persian RTL');
+ await size(820,1180);await check("document.documentElement.scrollWidth<=window.innerWidth+2",'Tablet no root overflow');
+ await click('.shell nav button:nth-child(1)');await check("document.querySelector('.fig-chart')?.textContent.includes('آذر')||document.querySelector('.fig-chart')?.textContent.includes('دی')||document.querySelector('.fig-chart')?.textContent.includes(new Intl.DateTimeFormat('fa-IR-u-ca-persian',{month:'short'}).format(new Date()))",'Solar Hijri chart');
+ await call('Page.reload');await check("document.documentElement.lang==='fa' && document.documentElement.dir==='rtl'",'Language after refresh');
+ await click('.login .primary');await click('.shell nav button:nth-child(2)');await click('[data-action="filter:Report"]');await check(shown('QA: Call logged in the isolated presentation.'),'Outcome after refresh');
+ await textButton('English');await check("document.documentElement.lang==='en' && document.documentElement.dir==='ltr'",'English restore');
+ assert.deepEqual(exceptions,[]);assert.deepEqual(consoleErrors,[]);assert.deepEqual(badHttp,[]);
+ console.log('Chrome E2E: login, Overview, queue, details, form, dropdown, outcomes, report, activity, rules, RTL, Solar Hijri, desktop 1440 and tablet 820, language and data after refresh. Loading and retryable error verified; Console/HTTP errors: 0.');
+}finally{
+ try{ws?.close();}catch{}
+ child.kill();await Promise.race([once(child,'exit').catch(()=>{}),sleep(1500)]);
+ await rm(profile,{recursive:true,force:true,maxRetries:3,retryDelay:200}).catch(()=>{});
+}

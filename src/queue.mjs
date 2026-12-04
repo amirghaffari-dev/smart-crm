@@ -1,0 +1,59 @@
+
+import {buildActivity} from './demo-view-data.mjs';
+import {t,formatEventDate} from './i18n.mjs';
+import {caseState,outcomeLabels,canRecordOutcome,lifecycleSummary} from './lifecycle.mjs';
+export function bindChoiceMenus(){
+ const close=(d,focus=false)=>{d.open=false;if(focus)d.querySelector('summary')?.focus();};
+ document.addEventListener('pointerdown',e=>{for(const d of document.querySelectorAll('details.crm-choice[open]'))if(!d.contains(e.target))close(d);});
+ document.addEventListener('keydown',e=>{if(e.key!=='Escape'||!(e.target instanceof Element))return;const d=e.target.closest('details.crm-choice[open]');if(d){e.preventDefault();close(d,true);}});
+ document.addEventListener('click',e=>{if(!(e.target instanceof Element))return;const btn=e.target.closest('button[data-choice]');if(!btn)return;const d=btn.closest('details.crm-choice');if(!d)return;const val=btn.dataset.choice;const input=d.querySelector('input[type="hidden"]');if(input)input.value=val;d.querySelector('.crm-choice-value').textContent=t(val);for(const item of d.querySelectorAll('button[data-choice]'))item.setAttribute('aria-pressed',String(item===btn));close(d,true);},true);
+}
+
+export function queueCases(leads,rows,filter,priorities={}){
+ const followed=new Set(rows.map(row=>row.id)),score={High:0,Medium:1,Low:2};
+ return leads.filter(l=>filter==='Needs follow-up'?!followed.has(l.id)&&l.caseEligible!==false&&!caseState(l.events,undefined,l.closeMode).closed&&!l.events?.purchase:filter==='Followed up'?followed.has(l.id):filter==='Returned'?!!l.events?.return:filter==='Purchased'?!!l.events?.purchase:filter==='Closed'?caseState(l.events,undefined,l.closeMode).closed:filter==='Report'?false:true).sort((a,b)=>(score[priorities[a.id]||a.priority]??3)-(score[priorities[b.id]||b.priority]??3));
+}
+export const queueMarkup=({leads,rows,selected,filter,logging,error='',draft='',channel='Email',priorities={},editing=false,apiMode=false,outcomeError=''})=>{
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const status=id=>rows.find(r=>r.id===id), rank=l=>priorities[l.id]||l.priority;
+ const filters=['Needs follow-up','Followed up','Returned',...(apiMode?['Purchased','Closed']:[])];
+ const list=queueCases(leads,rows,filter,priorities); if(list.length&&!list.some(lead=>lead.id===selected.id))selected=list[0];
+ const item=status(selected.id);
+ const state=caseState(selected.events,item,selected.closeMode);
+ const short={sara:'Checkout unfinished',arman:'Cart not purchased',nima:'Reorder window'};
+ const hist=selected.id==='sara'?[['Started checkout','Dec 1 · 16:42'],['Added Espresso Blend to cart','Dec 1 · 16:39'],['Viewed product page','Dec 1 · 16:37']]:[[selected.event,selected.age]];
+ if(apiMode){hist.splice(0,hist.length,...buildActivity([selected],item?[item]:[]).map(entry=>[entry.label,entry.at?formatEventDate(entry.at):selected.age]));}
+ const action=(a,t,c='')=>'<button type="button" class="'+c+'" data-action="'+esc(a)+'">'+esc(t)+'</button>';
+ const rowsHtml=list.map(l=>'<tr'+(l.id===selected.id?' class="fq-current"':'')+'><td><button type="button" data-action="'+esc(l.id)+'" aria-pressed="'+(l.id===selected.id)+'"><b>'+esc(l.name)+'</b><small>'+esc(l.age)+'</small></button></td><td>'+esc(short[l.id]||l.reason)+'</td><td><span class="fq-priority'+(rank(l)==='High'?' fq-high':'')+'">'+esc(rank(l))+'</span></td></tr>').join('');
+
+ const choices=(id,label,current,options,field='')=>{
+  const valid=options.includes(current)?current:options[0];
+  return '<details class="crm-choice">'+(field?'<input type="hidden" name="'+esc(field)+'" value="'+esc(valid)+'">':'')+'<summary aria-labelledby="'+id+'-label '+id+'-value"><span id="'+id+'-value" class="crm-choice-value">'+esc(valid)+'</span></summary><div class="crm-choice-panel" role="group" aria-label="'+esc(label)+' options">'+options.map(v=>'<button type="button" data-choice="'+esc(v)+'"'+(field?'':' data-action="rank:'+esc(v)+'"')+' aria-pressed="'+(v===valid)+'">'+esc(v)+'</button>').join('')+'</div></details>';
+ };
+ const next=state.closed?'No further outreach for this case.':state.purchased?'Purchase recorded. Close this case manually when ready.':selected.events?.reply?'Review the reply and decide whether to close the case.':state.returned?'Review the return before another contact.':item?'Wait for a reply. Record it when it arrives.':selected.nextAction||({sara:'Check for checkout problems, then ask what blocked payment.',arman:'Review the cart, then check whether the customer needs help.',nima:'Review the last order before suggesting a reorder.'}[selected.id]||'Review the case before contacting the customer.');
+ const outcomeByLabel=Object.fromEntries(Object.entries(outcomeLabels).filter(([k])=>!canRecordOutcome(k,selected.events,item,selected.closeMode)).map(([k,label])=>[label,k]));
+ const outcomeForm=apiMode&&Object.keys(outcomeByLabel).length?'<form class="fq-callout fq-form" data-outcome-form><div class="crm-choice-field"><span id="case-outcome-label">Record an outcome</span>'+choices('case-outcome','Outcome','Select outcome',['Select outcome',...Object.keys(outcomeByLabel)],'outcome')+'</div><button type="submit" class="primary">Save outcome</button></form>':'';
+ const feedback=outcomeError?'<p role="alert">'+esc(outcomeError)+'</p>':'';
+ if(filter==='Report'){
+  const records=leads.flatMap(lead=>{
+   const log=rows.find(row=>row.id===lead.id), state=caseState(lead.events,log,lead.closeMode);
+   return log||Object.keys(lead.events??{}).length?[{log,lead,state}]:[];
+  });
+  const report=lifecycleSummary(leads,rows);
+  const cards=[['Needs follow-up',report.pending],['Followed up',report.followed],['Returned to site',report.returned],...(apiMode?[['Orders after follow-up',report.purchased]]:[])];
+  const stats=cards.map(([label,value])=>'<div class="fq-panel fq-report-card"><b>'+esc(label)+'</b><strong>'+value+'</strong></div>').join('');
+  const badge=label=>'<span class="fq-saved-tag">'+esc(label)+'</span>';
+  const items=records.map(({log,lead,state})=>'<li><div><b>'+esc(lead.name)+'</b><small>'+(log?esc(log.channel)+' &middot; <span data-no-i18n>'+esc(log.note)+'</span>':'No outreach recorded')+'</small></div><div>'+[state.status, ...(state.returned?['Returned to site']:[]), ...(state.purchased?['Purchased']:[])].filter((label,i,all)=>all.indexOf(label)===i).map(badge).join('')+'</div></li>').join('');
+  const message=rows.length?'<div class="fq-report-banner"><span class="fq-saved-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="m4 8 2.5 2.5L12 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Follow-up activity recorded</b></div>':'';
+  return '<section class="fig-queue-page fq-report-page"><div class="fig-topline"><span>Workspace / Follow-up queue</span><div><span class="fig-badge">SAMPLE DATA</span></div></div><header class="fq-title fq-report-head"><div><h1>'+(rows.length?'Follow-up recorded':'Follow-up report')+'</h1><p>Returns and purchases are separate observations; timing does not show causation.</p></div>'+action('filter:'+(rows.length?'Followed up':'Needs follow-up'),'Back to queue','fq-report-back')+'</header>'+message+'<div class="fq-report-grid" aria-label="Queue summary">'+stats+'</div><section class="fq-panel fq-report-list"><h2>Recorded case activity</h2>'+(items?'<ul>'+items+'</ul>':'<p>No follow-ups recorded yet. Log a manual follow-up from the queue to see it here.</p>')+'</section></section>';
+ }
+ if(logging&&!item&&list.some(lead=>lead.id===selected.id)){
+  return '<section class="fig-queue-page fq-log-page"><div class="fig-topline"><span>Workspace / Follow-up queue</span><div><span class="fig-badge">SAMPLE DATA</span></div></div><header class="fq-title"><h1>Log manual follow-up</h1><p>Record a contact that took place outside this dashboard.</p></header><form class="fq-panel fq-form"><div class="fq-log-head"><h2>Follow-up for '+esc(selected.name)+'</h2><span class="fig-badge">MANUAL LOG</span></div><div class="fq-log-fields"><div class="crm-choice-field"><span id="channel-label">Channel</span>'+choices('channel','Channel',channel,apiMode?(selected.permittedChannels??[]):['Email','Phone','Audio','Other'],'channel')+'</div><label>Outcome<input value="Contacted - Awaiting reply" readonly></label></div><label>Note<textarea name="note" maxlength="1000" required placeholder="Asked whether anything blocked checkout. No reply yet.">'+esc(draft)+'</textarea></label><p>This records outreach only. No message is sent.</p><p id="error" role="alert"'+(error?'':' hidden')+'>'+esc(error)+'</p><div class="fq-actions"><button class="primary" type="submit">Save follow-up</button>'+action('cancel','Cancel')+'</div></form></section>';
+ }
+ return '<section class="fig-queue-page"><div class="fig-topline"><span>Workspace / Follow-up queue</span><div><span class="fig-badge">SAMPLE DATA</span></div></div><header class="fq-title fq-report-head"><div><h1>Follow-up queue</h1><p>Work the highest-priority cases and review the evidence.</p></div>' + action('filter:Report','Follow-up Report','fq-report-back') + '</header><div class="fq-grid">'+
+ '<section class="fq-panel fq-list"><h2>Priority queue</h2><div class="fq-filters" role="group" aria-label="Queue status">'+filters.map(x=>'<button type="button" aria-pressed="'+(x===filter)+'" data-action="filter:'+esc(x)+'">'+esc(x)+'</button>').join('')+'</div>'+
+ '<div class="fq-table-wrap"><table><thead><tr><th scope="col">CUSTOMER</th><th scope="col">REASON</th><th scope="col">PRIORITY</th></tr></thead><tbody>'+rowsHtml+'</tbody></table>'+(!rowsHtml?'<p class="fq-empty">'+(filter===filters[2]?'No observed returns in these sample cases.':'No cases in this view.')+'</p>':'')+'</div>'+
+ '<div class="fq-callout"><b>Anonymous product views stay in activity only.</b><small>No case is created from an anonymous visit.</small></div></section>'+
+ (!list.length?'<section class="fq-panel fq-details"><h2>Customer details</h2><p>No case selected in this view.</p></section>':'<section class="fq-panel fq-details"><h2>'+esc(selected.name)+'</h2><p>Known customer'+(apiMode?' &middot; '+(selected.permittedChannels?.length?esc(selected.contactPurpose)+' permission: '+esc(selected.permittedChannels.join(', ')):'No contact permission'):'')+'</p><div class="fq-callout"><small>WHY THIS CASE IS IN THE QUEUE</small><b>'+esc(selected.reason)+'</b>'+(selected.id==='sara'?'<small>Reason for not buying: unknown</small>':'')+'</div><div class="fq-callout"><small>RECOMMENDED NEXT ACTION</small><b>'+esc(next)+'</b></div><h3>Activity history</h3><ol class="fq-timeline">'+hist.map(([label,date])=>'<li><b>'+esc(label)+'</b><small>'+esc(date)+'</small></li>').join('')+'</ol>'+
+ '<div class="fq-case"><b id="case-rank-label">Case priority</b>'+choices('case-rank','Case priority',rank(selected),['High','Medium','Low'])+'</div>'+  (item?'<div class="fq-callout fq-saved" role="status"><div class="fq-saved-head"><span class="fq-saved-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="m4 8 2.5 2.5L12 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Follow-up recorded</b><span class="fq-saved-tag">'+esc(state.status)+'</span></div><small>'+esc(item.channel)+': <span data-no-i18n>'+esc(item.note)+'</span>'+ '</small></div>':state.closed||state.purchased?'<p role="status">'+esc(state.status)+'</p>':selected.caseEligible===false?'<p role="status">No eligible outreach for this case.</p>':action('log','Log manual follow-up','primary fq-log'))+outcomeForm+feedback+'</section>')+'</div></section>';
+};

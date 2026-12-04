@@ -1,0 +1,1 @@
+export const languageKey:string; export function t(s:string, locale?:string):string; export function initialLanguage():'en'|'fa'; export function applyLanguage(locale:string):void; export function localizedMarkup(markup:string,locale?:string):string;

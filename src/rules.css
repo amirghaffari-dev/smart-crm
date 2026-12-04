@@ -1,0 +1,28 @@
+
+.shell:has(.ru-page)>main{padding:0 28px 26px;min-width:0;max-width:none}.shell:has(.ru-page)>main>header{display:none}.ru-page .fq-title{margin-bottom:0}
+.ru-grid{display:grid;grid-template-columns:minmax(0,1.33fr) minmax(0,1fr);gap:15px}.ru-card{background:#27272a;color:#e4e4e7;border:1px solid #3f3f46;border-radius:15px;padding:19px 20px;min-width:0;min-height:458px}
+.ru-card h2{font-size:20px;margin:0 0 10px}.ru-card p{margin:0 0 13px;font-size:12px;color:#d4d4d8}
+.ru-items{display:grid;gap:13px;margin:18px 0 35px}
+.ru-items button{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;min-height:72px;padding:12px 14px;background:#000;border:1px solid #3f3f46;border-radius:8px;position:relative}
+.ru-items button[aria-pressed=true]{border-color:#3356a9;box-shadow:0 0 9px #1d4ed84a}.ru-items button[aria-pressed=true]::before{position:absolute;content:'';left:-1px;top:7px;bottom:7px;width:3px;border-radius:3px;background:#1d4ed8}
+.ru-items b{display:block;font-size:13px}.ru-items small{font-size:11px;letter-spacing:0;margin-top:5px}
+.ru-pill{border:1px solid #3f3f46;border-radius:999px;min-width:80px;display:inline-grid;place-items:center;padding:5px 9px;text-align:center;white-space:nowrap;font-size:10px}
+.ru-hints p{font-size:11px}.ru-card form{margin:16px 0 0}.ru-card label,.ru-field{display:grid;gap:7px;margin:0 0 13px;font-size:12px}.ru-card label input,.ru-number,.ru-field summary{background:#000!important;border:1px solid #3f3f46;padding:9px 11px;border-radius:7px;font:500 13px var(--crm-copy);color:#e4e4e7;min-height:41px;width:100%}
+.ru-number{display:flex;align-items:center;padding:0 11px;gap:4px}.ru-number>input{width:4.25ch;min-width:2ch;max-width:7ch;border:0!important;min-height:39px!important;padding:3px 0!important}.ru-number>span{color:#d4d4d8}
+.ru-page .ru-number:focus-within,.ru-page [data-rule-form]>label>input[readonly]:focus{border-color:#1d4ed8;outline:2px solid #1d4ed8;outline-offset:0;box-shadow:none}.ru-page .ru-number>input[name=wait]:focus{outline:none;box-shadow:none}
+.ru-actions{display:flex;gap:9px;margin:18px 0 13px}.ru-actions>button{font-size:12px;min-width:95px}.ru-actions>button:not(.primary){background:transparent;border-color:#3f3f46}
+.ru-card .ru-note,.ru-card .ru-status{font-size:11px;line-height:1.5;margin:0 0 7px}.ru-card .ru-status{color:#b9ccff}.ru-card .ru-status[role=alert]{color:#ffc9c9}
+@media(max-width:900px) and (min-width:740px){.shell:has(.ru-page){grid-template-columns:151px minmax(0,1fr)}.shell:has(.ru-page)>main{padding-inline:16px}.ru-page .fig-topline{margin-inline:-16px;padding-inline:16px}.ru-grid{gap:10px}.ru-card{padding:14px}.ru-items button{padding:9px;min-height:60px}.ru-pill{min-width:0;padding-inline:6px}}
+@media(max-width:739px){.ru-grid{grid-template-columns:1fr}.ru-card{min-height:0}.shell:has(.ru-page)>main{padding-inline:15px}.ru-page .fig-topline{padding-inline:15px;margin-inline:-15px}}
+
+
+.ru-wait-field{display:grid;gap:7px;margin:0 0 13px}.ru-wait-field>label{margin:0}
+.ru-number>input[name=wait]{appearance:textfield;-moz-appearance:textfield;background:transparent;color:inherit;font:inherit;font-variant-numeric:tabular-nums;field-sizing:content}
+.ru-number>input[name=wait]::-webkit-inner-spin-button,.ru-number>input[name=wait]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.ru-stepper{display:flex;align-items:center;gap:3px;margin-inline-start:auto}
+.ru-page .ru-stepper>button.ru-step{display:grid;place-items:center;padding:0;flex:0 0 24px;width:24px;height:24px;min-width:0;min-height:0;border:1px solid #3f3f46;border-radius:5px;background:#18181b;color:#d4d4d8;box-shadow:none;cursor:pointer}
+.ru-stepper .ru-step svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.ru-page .ru-stepper>button.ru-step:hover,.ru-page .ru-stepper>button.ru-step:focus-visible{background:#1a2745;border-color:#1d4ed8;color:#e4e4e7}.ru-stepper>button.ru-step:focus-visible{outline:2px solid #6590ff;outline-offset:1px}
+
+.crm-demo-settings{margin-top:24px}
+.crm-demo-settings .ru-card{min-width:0;overflow:visible}.crm-demo-settings .crm-choice-value{overflow-wrap:anywhere}.crm-demo-settings .ru-number>input{appearance:textfield;background:transparent;color:inherit;font:inherit;font-variant-numeric:tabular-nums;field-sizing:content;width:auto;min-width:3ch;max-width:8ch}.crm-demo-settings .ru-number>input:focus{outline:none;box-shadow:none}.crm-demo-settings .ru-number>input::-webkit-inner-spin-button,.crm-demo-settings .ru-number>input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.crm-demo-settings .ru-field summary:focus-visible{outline:2px solid #1d4ed8;outline-offset:0;border-color:#1d4ed8}

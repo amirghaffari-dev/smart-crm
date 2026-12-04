@@ -1,0 +1,2 @@
+export function overview(updates?: number, recorded?:string[], priorities?:Record<string,string>, live?:{pending:number;followed:number;returned:number;purchased:number}, liveCases?:{id:string;name:string;reason:string;age:string;priority:string}[], trend?:{date:string;followed:number;returned:number}[]): string;
+export function bindOverviewChart():void;

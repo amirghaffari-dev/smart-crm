@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Smart CRM · Offline Preview</title><style>*{box-sizing:border-box} :root{font-family:Inter,Arial,sans-serif;background:#000;color:#e4e4e7;color-scheme:dark} body{margin:0} h1,h2,h3,b,strong{font-family:Manrope,Inter,Arial,sans-serif} h1{font-size:clamp(32px,4vw,48px);margin:8px 0 24px} h2{margin:8px 0 16px} p,small{color:#d4d4d8} p{line-height:1.5} small{display:block;letter-spacing:.04em} .shell{display:grid;grid-template-columns:232px 1fr;min-height:100vh} aside{border-right:1px solid #3f3f46;padding:24px;display:flex;flex-direction:column;gap:16px} nav{display:grid;gap:8px;margin:16px 0} main{padding:32px;max-width:1500px} .panel{background:#27272a;border:1px solid #3f3f46;border-radius:16px;padding:24px;min-width:0} .login,.queue,.metrics{display:grid;gap:24px} .login{grid-template-columns:1fr 1fr;align-items:center;min-height:100vh;max-width:1080px;margin:auto}.metrics{grid-template-columns:repeat(3,1fr);margin-bottom:24px}.metrics b{display:block;margin-top:8px;font-size:32px}.queue{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)} button,select,textarea{background:#18181b;border:1px solid #52525b;padding:8px 12px;min-height:40px;color:inherit;border-radius:8px;font:inherit} button{cursor:pointer;text-align:center} button:hover{border-color:#a1a1aa} :focus-visible{outline:2px solid #93c5fd;outline-offset:2px}.primary, [aria-current=page]{background:#1d4ed8;color:white;border-color:#1d4ed8} table{width:100%;margin-top:16px;border-collapse:collapse;text-align:left;font-size:14px} td,th{padding:8px 4px;border-bottom:1px solid #3f3f46;min-height:48px} .pill{display:inline-flex;justify-content:center;border:1px solid #71717a;border-radius:999px;padding:4px 8px;font-size:12px} label{display:grid;gap:8px;margin:12px 0} textarea{width:100%;min-height:100px} li{margin:12px 0} @media(max-width:900px){.queue,.login{grid-template-columns:1fr}} @media(max-width:620px){.shell,.metrics{grid-template-columns:1fr} main,aside{padding:16px} aside{border-right:0;border-bottom:1px solid #3f3f46}}
+header{margin-bottom:24px}.queue+section{margin-top:24px}.step{display:grid;grid-template-columns:1fr auto;gap:5px;margin:16px 0}.bar{grid-column:1/-1;background:#3f3f46;border-radius:50px;height:8px;overflow:hidden}.bar i{background:#5990ff;display:block;height:100%;border-radius:inherit}form{margin-top:24px}
+</style><div id="app"></div><script>                                                                                                               
+                                                                
+const leads         = [
+ {id:'sara',name:'Sara Ahmadi',priority:'High',reason:'Checkout unfinished for 48 hours',event:'Checkout started',age:'2 days ago'},
+ {id:'arman',name:'Arman Rahimi',priority:'Medium',reason:'Cart left open for 72 hours',event:'Added to cart',age:'3 days ago'},
+ {id:'nima',name:'Nima Karimi',priority:'Medium',reason:'14 days since delivery',event:'Order delivered',age:'14 days ago'},
+];
+function record(rows           , followUp         )            {
+ if(!followUp.note.trim() || !followUp.channel || rows.some(row=>row.id===followUp.id)) return rows;
+ return [...rows,{...followUp,note:followUp.note.trim()}];
+}
+function counts(rows           ) {
+ const followed=leads.filter(lead=>rows.some(row=>row.id===lead.id)).length;
+ return {pending:leads.length-followed,followed,returned:1};
+}
+
+const app=document.querySelector('#app');
+const pages=['Overview','Follow-up queue','Customer activity','Follow-up rules'];
+let page='',selected=leads[0],rows=[],logging=false,filter='All cases';
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const existing=id=>rows.find(r=>r.id===id);
+function act(label,action,cls=''){return '<button type="button" class="'+cls+'" data-action="'+esc(action)+'">'+esc(label)+'</button>'}
+const panel=x=>'<section class="panel">'+x+'</section>';
+function render(){
+ if(!page){app.innerHTML='<main class="login">'+panel('<small>SMART CRM / OFFLINE PREVIEW</small><h1>Follow up with<br>the right customers.</h1><p>Know who needs attention and why.</p>')+panel('<small>DAYBREAK COFFEE</small><h2>Manager workspace</h2><p>Sample customers only. No credentials required.</p>'+act('Enter demo workspace','Overview','primary'))+'</main>';return;}
+ const c=counts(rows);
+ let body='';
+ if(page===pages[0]){
+  body='<div class="metrics">'+[['Needs follow-up',c.pending],['Followed up',c.followed],['Returned to site',c.returned]].map(([k,v])=>panel('<small>'+k+'</small><b>'+v+'</b>')).join('')+'</div>'+
+ '<div class="queue">'+panel('<small>SAMPLE HISTORY · NOV 27–DEC 3</small><h2>Follow-up activity</h2><svg viewBox="0 0 540 180" role="img" aria-label="Sample follow-ups and returns trend"><path d="M20 28H520 M20 72H520 M20 115H520 M20 158H520" stroke="#3f3f46"/><path d="M20 113L102 98L185 67L267 113L350 28L434 82L520 67" fill="none" stroke="#5990ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 154L102 139L185 139L267 124L350 139L434 109L520 109" fill="none" stroke="#d4d4d8" stroke-width="3" stroke-dasharray="5 6"/></svg><p>Blue: follow-ups · Dashed: returns</p>')+
+ panel('<small>SAMPLE STORE TRAFFIC</small><h2>Purchase funnel</h2>'+[['Product views',860,100],['Added to cart',260,30],['Checkout',144,17],['Orders',92,11]].map(([k,v,w])=>'<div class="step"><span>'+k+'</span><strong>'+v+'</strong><div class="bar"><i style="width:'+w+'%"></i></div></div>').join(''))+'</div>'+
+ panel('<h2>Priority queue</h2><p>Start with checkout cases that need attention.</p>'+act('Open follow-up queue',pages[1],'primary'));
+ } else if(page===pages[1]){
+  const info=existing(selected.id), visible=leads.filter(l=>filter==='All cases'||(filter==='Needs follow-up'?!existing(l.id):existing(l.id)));
+  body='<div class="queue">'+panel('<h2>Priority queue</h2><label>View <select id="filter">'+['All cases','Needs follow-up','Followed up'].map(v=>'<option '+(filter===v?'selected':'')+'>'+v+'</option>').join('')+'</select></label><table><thead><tr><th scope="col">Customer</th><th scope="col">Priority</th><th scope="col">Status</th></tr></thead><tbody>'+visible.map(l=>'<tr><td>'+act(l.name,l.id)+'</td><td><span class="pill">'+l.priority+'</span></td><td>'+(existing(l.id)?'Awaiting reply':'Needs follow-up')+'</td></tr>').join('')+'</tbody></table>'+(visible.length?'':'<p>No cases match this view.</p>'+act('Clear filter','clear')))+
+  panel('<small>CUSTOMER DETAILS</small><h2>'+selected.name+'</h2><p>'+selected.reason+'</p><h3>Activity history</h3><p>'+selected.event+' · '+selected.age+'</p>'+(info?'<span role="status" class="pill">Awaiting reply</span><p>'+esc(info.channel)+': '+esc(info.note)+'</p>':logging?'<form><h3>Log manual follow-up</h3><label>Channel<select name="channel"><option>Email</option><option>Phone</option><option>Other</option></select></label><label>Note<textarea required name="note"></textarea></label><p>This records outreach only. No message is sent.</p><p id="error" role="alert" hidden></p><button class="primary">Save follow-up</button> '+act('Cancel','cancel')+'</form>':act('Log manual follow-up','log','primary')))+'</div>';
+ }else if(page===pages[2]){
+  body=panel('<h2>Event log</h2><ul>'+leads.map(l=>'<li>'+l.name+' · '+l.event+' · '+l.age+'</li>').join('')+'</ul>');
+ }else{
+  body=panel('<h2>Demo rules</h2><p>Read-only in this preview.</p><ul>'+leads.map(l=>'<li>'+l.reason+' · '+l.priority+'</li>').join('')+'</ul>');
+ }
+ app.innerHTML='<div class="shell"><aside><strong>◈ Smart CRM</strong><small>DAYBREAK COFFEE</small><nav aria-label="Main navigation">'+pages.map(p=>act(p,p,p===page?'primary':'')).join('')+'</nav>'+act('Restart demo','restart')+'</aside><main><header><small>WORKSPACE / OFFLINE PREVIEW</small><h1>'+page+'</h1></header>'+body+'</main></div>';
+}
+app.addEventListener('click',e=>{const a=e.target.closest('[data-action]')?.dataset.action;if(!a)return;
+ if(pages.includes(a)){page=a;logging=false;}
+ else if(a==='restart'){page='';rows=[];selected=leads[0];filter='All cases';logging=false;}
+ else if(a==='log'){logging=true;}else if(a==='cancel'){logging=false;}else if(a==='clear'){filter='All cases';}
+ else {const l=leads.find(l=>l.id===a);if(l){selected=l;logging=false;}}
+ render();if(a==='log')app.querySelector('textarea')?.focus();else if(pages.includes(a)){const h=app.querySelector('h1');h.tabIndex=-1;h.focus();}
+});
+app.addEventListener('change',e=>{if(e.target.id==='filter'){filter=e.target.value;render();app.querySelector('#filter').focus();}});
+app.addEventListener('submit',e=>{e.preventDefault();const data=new FormData(e.target),next=record(rows,{id:selected.id,channel:String(data.get('channel')),note:String(data.get('note'))});if(next===rows){const p=app.querySelector('#error');p.hidden=false;p.textContent='Add a note before saving.';return;}rows=next;logging=false;render();const p=app.querySelector('[role=status]');p.tabIndex=-1;p.focus();});
+render();
+</script></html>

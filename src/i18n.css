@@ -1,0 +1,64 @@
+[dir=rtl]{--crm-copy:'Segoe UI',Tahoma,Arial,sans-serif;--crm-display:'Segoe UI',Tahoma,Arial,sans-serif;font-family:var(--crm-copy)}[dir=rtl] :is(h1,h2,h3,b,strong){font-family:var(--crm-display);letter-spacing:normal}[dir=rtl] :is(.shell nav button,.ca-card td,.ca-card th,.fig-table td,.fig-table th,.fq-table-wrap td,.fq-table-wrap th,.fq-table-wrap td:first-child button,.ru-items button,.crm-choice-panel>button){text-align:start}[dir=rtl] .fig-chart{direction:ltr}[dir=rtl] .fig-chart text{direction:rtl;unicode-bidi:plaintext}[dir=rtl] .shell nav button[aria-current=page]::after,[dir=rtl] .fig-metrics .fig-card:first-child::before,[dir=rtl] .ru-items button[aria-pressed=true]::before{left:auto;right:-1px}[dir=rtl] .fq-current td:first-child::before,[dir=rtl] .fq-timeline li::before{left:auto;right:0}[dir=rtl] .fq-timeline li{padding-left:0;padding-right:15px}[dir=rtl] .crm-choice-panel>button[aria-pressed=true]{box-shadow:inset -2px 0 #1d4ed8}[dir=rtl] [data-no-i18n]{unicode-bidi:plaintext}.crm-language{font-family:'Segoe UI',Tahoma,Arial,sans-serif;align-self:start;justify-self:start}.shell .crm-language{margin-top:12px}.login .crm-language{margin-top:15px;margin-inline-start:8px}
+[dir=rtl] .fig-chart [data-trend-label] text{direction:rtl;text-anchor:start;unicode-bidi:isolate}
+.shell>aside .crm-language{margin:6px 0 4px;width:100%;align-self:stretch;background:#18181b;border-color:#3f3f46}
+
+/* Persian type scale and spacing. English layout is not affected. */
+html[lang=fa] {
+  --crm-copy: 'Segoe UI', Tahoma, Arial, sans-serif;
+  --crm-display: var(--crm-copy);
+  --fa-size-copy: 14px;
+  --fa-size-meta: 12px;
+  --fa-line-copy: 1.8;
+  font: 400 var(--fa-size-copy)/var(--fa-line-copy) var(--crm-copy);
+}
+html[lang=fa] :is(button,input,select,textarea,summary) {font-family:var(--crm-copy);letter-spacing:normal}
+html[lang=fa] :is(p,small,label,th,td,button,summary) {letter-spacing:normal}
+html[lang=fa] :is(p,label) {line-height:1.8}
+html[lang=fa] :is(h1,h2,h3) {font-weight:650;text-wrap:balance}
+html[lang=fa] :is(.fig-title h1,.fq-title h1,.login h1,.shell>main>header h1) {font-size:clamp(28px,3.2vw,41px);line-height:1.35;margin-block:4px 12px}
+html[lang=fa] :is(.fig-card h2,.fq-panel h2,.ca-card h2,.ru-card h2,.login h2) {font-size:18px;line-height:1.5;margin-block-end:8px}
+html[lang=fa] :is(.fig-title p:not(.fig-kicker),.fq-title p,.ru-card p,.login p,.fq-callout b) {font-size:14px;line-height:1.8}
+html[lang=fa] :is(.fig-kicker,.fig-topline,.fig-badge,.fig-footnote,.fig-preview-note,.shell aside small,.ca-footnote) {font-size:var(--fa-size-meta);line-height:1.6}
+html[lang=fa] .fig-badge {padding-block:4px}
+html[lang=fa] .fig-title {padding-block:25px}
+html[lang=fa] :is(.fig-metrics,.fig-analytics,.fq-grid,.ru-grid) {gap:clamp(14px,1.4vw,22px)}
+html[lang=fa] .fig-metrics .fig-card {padding:16px 19px;min-block-size:126px}
+html[lang=fa] .fig-metrics .fig-card-top {gap:10px;align-items:flex-start}
+html[lang=fa] .fig-metrics .fig-card-top>span {font-size:14px;font-weight:600;line-height:1.55}
+html[lang=fa] .fig-metrics .fig-card strong {font-size:clamp(28px,3vw,37px);line-height:1.28;margin-block:8px 4px;font-weight:650}
+html[lang=fa] .fig-metrics .fig-card small {font-size:12px;line-height:1.55}
+html[lang=fa] :is(.fig-table,.fq-table-wrap,.ca-card) th {font-size:12px;font-weight:600}
+html[lang=fa] :is(.fig-table,.fq-table-wrap,.ca-card) td {font-size:13px;line-height:1.7;padding-block:11px}
+html[lang=fa] :is(.fq-timeline,.ru-items,.fq-report-list ul) {gap:14px}
+html[lang=fa] :is(.fq-timeline,.ru-items,.fq-report-list) small {font-size:12px;line-height:1.65}
+html[lang=fa] .shell nav {gap:6px}
+html[lang=fa] .shell nav button {font-size:14px;font-weight:550;min-block-size:44px}
+html[lang=fa] :is(.ru-card label,.ru-field,.fq-form label,.crm-choice-field) {font-size:13px;line-height:1.65;margin-block-end:14px}
+html[lang=fa] :is(.ru-card label input,.ru-field summary,.crm-choice-panel>button,.fq-form textarea) {font-size:13px;line-height:1.55}
+html[lang=fa] .fig-legend {gap:16px;flex-wrap:wrap;line-height:1.55}
+html[lang=fa] .fig-chart text {font-family:var(--crm-copy);font-size:10px;font-weight:500}
+html[lang=fa] .fig-chart [data-trend-date] {font-weight:650}
+@media(max-width:600px){html[lang=fa] .fig-metrics .fig-card{padding-inline:12px;min-block-size:108px}html[lang=fa] .fig-metrics .fig-card-top>span{font-size:13px}}
+
+@font-face{font-family:'Vazirmatn CRM';src:url('./fonts/Vazirmatn-Variable.woff2') format('woff2');font-weight:100 900;font-display:swap}
+html[lang=fa]{--crm-copy:'Vazirmatn CRM','Segoe UI',Tahoma,Arial,sans-serif;--crm-display:var(--crm-copy)}
+html[lang=fa] :is(.fig-title h1,.fq-title h1,.login h1,.shell>main>header h1){font-size:clamp(26px,2.4vw,35px);line-height:1.45;font-weight:650}
+html[lang=fa] .fig-chart text{font-family:var(--crm-copy)}
+
+.login.demo-login{display:grid;grid-template-columns:minmax(0,420px);justify-content:center;align-content:center;width:100%;min-height:100dvh}
+.demo-login-card{padding:clamp(22px,4vw,34px);text-align:start}
+.demo-login-card .crm-brand{margin-block-end:26px}
+.demo-login-card h1,html[lang=fa] .demo-login-card h1{margin:0;font-size:clamp(25px,4vw,32px);line-height:1.35}
+.demo-login-card p{margin-block:10px 20px}
+.demo-login-card .demo-enter{width:100%;font-family:var(--crm-copy);font-weight:600}
+.demo-login-card footer{display:flex;justify-content:center;margin-block-start:14px}
+.demo-login-card footer .crm-language{margin:0}
+.shell>aside.workspace-sidebar{position:sticky;top:0;align-self:start;block-size:100dvh;overflow:auto;border-right:0;border-inline-end:1px solid #3f3f46}
+.workspace-controls{margin-block-start:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;padding-block-start:7px}
+.shell>aside .workspace-controls .crm-language{margin:0}
+.demo-login-card footer .crm-language,.workspace-controls .demo-exit,.shell>aside .workspace-controls .crm-language{min-block-size:34px;min-inline-size:0;padding:5px 6px;background:#18181b;border-color:#3f3f46;color:#e4e4e7;border-radius:8px;font-family:var(--crm-copy);font-size:12px;font-weight:600;line-height:1.32;transition:background-color 140ms,border-color 140ms,box-shadow 140ms}
+.demo-login-card footer .crm-language{min-inline-size:78px}
+.demo-login-card footer .crm-language:hover,.workspace-controls .demo-exit:hover,.shell>aside .workspace-controls .crm-language:hover{background:#1d2233;border-color:#4262a5;box-shadow:0 0 7px rgb(29 78 216 / .34)}
+.demo-login-card footer .crm-language:focus-visible,.workspace-controls .demo-exit:focus-visible,.shell>aside .workspace-controls .crm-language:focus-visible{outline:2px solid #709cff;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.demo-login-card footer .crm-language,.workspace-controls .demo-exit,.shell>aside .workspace-controls .crm-language{transition:none}}
+@media(max-width:620px){.shell>aside.workspace-sidebar{position:static;block-size:auto;border-inline-end:0}.workspace-controls{grid-template-columns:1fr 1fr}}

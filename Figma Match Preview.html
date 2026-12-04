@@ -1,0 +1,432 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Smart CRM · Figma Match Preview</title><style>*{box-sizing:border-box} :root{font-family:Inter,Arial,sans-serif;background:#000;color:#e4e4e7;color-scheme:dark} body{margin:0} h1,h2,h3,b,strong{font-family:Manrope,Inter,Arial,sans-serif} h1{font-size:clamp(32px,4vw,48px);margin:8px 0 24px} h2{margin:8px 0 16px} p,small{color:#d4d4d8} p{line-height:1.5} small{display:block;letter-spacing:.04em} .shell{display:grid;grid-template-columns:232px 1fr;min-height:100vh} aside{border-right:1px solid #3f3f46;padding:24px;display:flex;flex-direction:column;gap:16px} nav{display:grid;gap:8px;margin:16px 0} main{padding:32px;max-width:1500px} .panel{background:#27272a;border:1px solid #3f3f46;border-radius:16px;padding:24px;min-width:0} .login,.queue,.metrics{display:grid;gap:24px} .login{grid-template-columns:1fr 1fr;align-items:center;min-height:100vh;max-width:1080px;margin:auto}.metrics{grid-template-columns:repeat(3,1fr);margin-bottom:24px}.metrics b{display:block;margin-top:8px;font-size:32px}.queue{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)} button,select,textarea{background:#18181b;border:1px solid #52525b;padding:8px 12px;min-height:40px;color:inherit;border-radius:8px;font:inherit} button{cursor:pointer;text-align:center} button:hover{border-color:#a1a1aa} :focus-visible{outline:2px solid #93c5fd;outline-offset:2px}.primary, [aria-current=page]{background:#1d4ed8;color:white;border-color:#1d4ed8} table{width:100%;margin-top:16px;border-collapse:collapse;text-align:left;font-size:14px} td,th{padding:8px 4px;border-bottom:1px solid #3f3f46;min-height:48px} .pill{display:inline-flex;justify-content:center;border:1px solid #71717a;border-radius:999px;padding:4px 8px;font-size:12px} label{display:grid;gap:8px;margin:12px 0} textarea{width:100%;min-height:100px} li{margin:12px 0} @media(max-width:900px){.queue,.login{grid-template-columns:1fr}} @media(max-width:620px){.shell,.metrics{grid-template-columns:1fr} main,aside{padding:16px} aside{border-right:0;border-bottom:1px solid #3f3f46}}
+header{margin-bottom:24px}.queue+section{margin-top:24px}.step{display:grid;grid-template-columns:1fr auto;gap:5px;margin:16px 0}.bar{grid-column:1/-1;background:#3f3f46;border-radius:50px;height:8px;overflow:hidden}.bar i{background:#5990ff;display:block;height:100%;border-radius:inherit}form{margin-top:24px}
+
+:root{--base:#000000;--surface:#27272A;--accent:#1D4ED8;--ink:#E4E4E7;--muted:#D4D4D8;--border:#3F3F46}
+.fig-overview{display:grid;gap:18px;color:var(--ink)}
+.fig-overview h1,.fig-overview h2,.fig-overview p{margin:0}
+.fig-overview h1{font-size:clamp(26px,3vw,36px);line-height:1.12}
+.fig-overview h2{font-size:18px}
+.fig-overview p{font-size:13px;color:var(--muted)}
+.fig-overview>div,.fig-overview>section{min-width:0}
+.fig-title{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:2px 0 4px}
+.fig-title>div{display:grid;gap:8px}.fig-title .fig-eyebrow{font-size:10px;letter-spacing:.13em}
+.fig-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.fig-card{padding:16px;background:var(--surface);border:1px solid var(--border);border-radius:10px;min-width:0}
+.fig-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.fig-card-top p{margin-top:5px}.fig-card-top>i{font-style:normal;color:var(--muted)}.fig-metrics strong{display:block;font-size:30px;line-height:1.2;margin:8px 0 4px}.fig-metrics small{font-size:11px}
+.fig-analytics{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:16px}
+.fig-badge{font-size:11px;white-space:nowrap;padding:5px 8px;border:1px solid var(--border);border-radius:6px}
+.fig-legend{display:flex;gap:14px;margin:14px 0 4px;color:var(--muted);font-size:11px}.fig-legend span::before{content:'';display:inline-block;width:13px;border-top:2px solid #6590ff;margin-right:5px;vertical-align:middle}.fig-legend span:nth-child(2)::before{border-top:2px dotted var(--muted)}
+.fig-chart{width:100%;display:block}.fig-chart text{font:11px Inter,Arial,sans-serif;fill:var(--muted)}
+.fig-stage{margin-top:13px;display:grid;grid-template-columns:1fr auto;gap:5px;font-size:12px}.fig-track{grid-column:1/-1;background:var(--border);height:5px;border-radius:20px;overflow:hidden}.fig-track i{background:#6590ff;display:block;height:100%;border-radius:inherit}
+.fig-overview p.fig-drop{border-top:1px solid var(--border);padding-top:10px;margin-top:12px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.fig-drop span{font-size:11px}
+.fig-table .fig-card-top{align-items:center}.fig-table-scroll{overflow:auto}.fig-table table{min-width:550px}.fig-table td,.fig-table th{padding:7px 8px}.fig-table button{min-height:30px;font-size:12px}
+@media(max-width:920px){.fig-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.fig-analytics{grid-template-columns:1fr}}@media(max-width:620px){.fig-title{align-items:flex-start;flex-direction:column}}
+
+.fig-chart{max-height:230px}.shell nav button:not(.primary):not([aria-current=page]){background:transparent;border-color:transparent}.shell nav button:not(.primary):not([aria-current=page]):hover{background:#27272a}.shell aside{padding-top:20px}.shell nav{gap:4px}
+body:has(.fig-overview) main>header{display:none}
+.fig-overview{gap:16px}
+.fig-topline{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;color:var(--muted);border-bottom:1px solid var(--border);padding:0 0 10px}
+.fig-topline>div{display:flex;gap:6px}
+.fig-topline .fig-badge{font-size:10px;font-weight:600;padding:4px 7px;background:#18181B}
+.fig-title .fig-kicker{letter-spacing:.12em;font-size:10px;font-weight:700;color:#9ca9c7}
+.fig-title>div{gap:5px}.fig-title h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.025em}
+.fig-card{border-radius:12px}.fig-metrics strong{letter-spacing:-.025em}.fig-metrics .fig-card-top>i{font-size:13px;width:25px;height:25px;display:grid;place-items:center;border-radius:6px;background:#18181B;border:1px solid #3F3F46}
+.fig-chart{max-height:224px}.fig-overview .fig-footnote{font-size:10px;margin-top:6px;color:#a1a1aa}
+.fig-overview .fig-drop{border:1px solid #3f3f46;background:#18181b;padding:10px;border-radius:8px;margin:14px 0 0;display:grid;gap:5px}.fig-drop strong{font-size:10px;letter-spacing:.06em}
+.crm-brand{display:flex;align-items:center;gap:10px;font-size:14px}
+.crm-logo{display:grid;place-items:center;width:32px;height:32px;border-radius:7px;background:#1D4ED8;color:#fff;flex:none}
+.crm-logo svg{width:21px;height:21px}
+
+/* Overview - Brand Palette Blue, desktop frame */
+.shell{grid-template-columns:216px minmax(0,1fr)}
+.shell>aside{background:#000;border-right:1px solid #3f3f46;padding:22px 12px;gap:6px}
+.shell .crm-brand{margin:0 8px 12px;gap:9px}.shell .crm-logo{width:38px;height:38px}.shell .crm-logo svg{width:25px;height:25px}
+.shell>aside>small{margin:0 8px;padding-top:14px;border-top:1px solid #3f3f46;font-size:9px;font-weight:700;letter-spacing:.09em}
+.shell nav{gap:4px;margin:4px 0 18px}
+.shell nav button{position:relative;display:flex;align-items:center;gap:10px;min-height:40px;padding:0 12px;text-align:left;font-size:12px;border:1px solid transparent;background:transparent;border-radius:10px}
+.shell nav button::before{content:'≡';color:#d4d4d8;width:14px;text-align:center}
+.shell nav button:nth-child(1)::before{content:'⌗'}.shell nav button:nth-child(3)::before{content:'⌁'}
+.shell nav button.primary,.shell nav button[aria-current=page]{background:#27272a;color:#e4e4e7;border-color:#35353b;box-shadow:0 7px 14px #000b,0 0 11px #1d4ed830}
+.shell nav button.primary::after,.shell nav button[aria-current=page]::after{content:'';position:absolute;left:-1px;top:4px;bottom:4px;width:3px;border-radius:3px;background:#1d4ed8;box-shadow:0 0 7px #1d4ed8b0}
+.shell>aside>button:last-child{margin-top:auto;background:#27272a;border-color:#3f3f46}
+.shell:has(.fig-overview)>main{padding:0 28px 24px;min-width:0;max-width:none}
+.fig-overview{gap:18px}
+.fig-topline{min-height:64px;margin:0 -28px;padding:0 28px;font-size:11px;border-bottom-color:#3f3f46}
+.fig-topline .fig-badge{background:#27272a}
+.fig-title{background:#27272a;border:1px solid #3f3f46;border-radius:14px;padding:17px 20px;min-height:126px;align-items:center}
+.fig-title .fig-kicker{color:#d4d4d8;font-size:9px}.fig-title h1{font-size:clamp(30px,3.1vw,40px)}.fig-title p:last-child{font-size:12px}
+.fig-title .primary{font-size:12px;min-width:162px}
+.fig-metrics{gap:9px}.fig-metrics .fig-card{padding:13px 14px;position:relative}
+.fig-metrics .fig-card:first-child::before{content:'';position:absolute;left:-1px;top:10px;height:44px;width:3px;border-radius:3px;background:#1D4ED8}
+.fig-metrics .fig-card-top>i{background:black;border:none;display:grid;place-items:center;padding:2px 8px;width:auto;height:auto;border-radius:8px;font:700 8px Inter,Arial,sans-serif}
+.fig-analytics{grid-template-columns:minmax(0,1.94fr) minmax(0,1fr);gap:14px}
+.fig-chart{background:#000;border-radius:8px;padding:4px 7px;max-height:none;height:clamp(175px,15vw,230px)}
+.fig-chart .fig-line{filter:drop-shadow(0 0 3px #1d4ed89c)}
+.fig-stage{margin-top:11px}.fig-track i{background:#d4d4d8}.fig-stage:has(+.fig-drop) .fig-track i{background:#1D4ED8}
+.fig-overview p.fig-drop{background:#000;grid-template-columns:auto 1fr;align-items:center}.fig-drop>b{font-size:25px;grid-row:span 2}.fig-drop>strong,.fig-drop>span{grid-column:2}
+.fig-table{padding:15px 0 8px}.fig-table .fig-card-top{padding:0 18px}.fig-table td:first-child,.fig-table th:first-child{padding-left:18px}.fig-table thead th{font-size:9px;letter-spacing:.06em}.fig-table tbody tr:first-child td{background:#000}.fig-table td{font-size:12px}.fig-table td:last-child button{min-height:24px;background:transparent;border:none}
+.fig-preview-note{font-size:9px!important;letter-spacing:.05em}
+@media(max-width:920px){.fig-analytics{grid-template-columns:1fr}}@media(max-width:620px){.shell{display:block}.shell:has(.fig-overview)>main{padding-inline:14px}.fig-topline{margin-inline:-14px;padding-inline:14px}.fig-title{align-items:flex-start}}
+
+.fig-trend-target{cursor:pointer;outline:none}.fig-trend-target:focus-visible{stroke:#6590ff;stroke-width:1;stroke-dasharray:3 4}
+.shell:has(.fig-queue-page)>main{padding:0 28px 30px;min-width:0;max-width:none}
+.shell:has(.fig-queue-page)>main>header{display:none}
+.fig-queue-page{color:var(--ink)}
+.fq-title{padding:28px 0 19px}.fq-title h1{margin:0 0 9px;font-size:clamp(30px,3vw,39px);letter-spacing:-.025em}.fq-title p,.fq-details>p{margin:0;color:#d4d4d8;font-size:13px}
+.fq-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px}
+.fq-panel{min-width:0;background:#27272a;border:1px solid #3f3f46;border-radius:15px;padding:18px 20px;display:flex;flex-direction:column}
+.fq-panel h2{font-size:19px;line-height:1.2;margin:0 0 12px}.fq-panel h3{font-size:15px;margin:18px 0 9px}
+.fq-filters{display:flex;gap:8px;margin:2px 0 14px;flex-wrap:wrap}
+.fq-filters button,.fq-priority{font-size:11px;background:#000;color:#e4e4e7;border:1px solid #3f3f46;border-radius:999px;min-height:30px;text-align:center;padding:4px 12px;display:inline-grid;place-items:center;white-space:nowrap}
+.fq-filters button[aria-pressed=true]{background:#1d4ed8;border-color:#1d4ed8;color:white;box-shadow:0 3px 9px #0006}
+.fq-table-wrap{margin-inline:-20px;overflow:auto}.fq-table-wrap table{table-layout:fixed;margin:0;min-width:360px}.fq-table-wrap th{font-size:9px;letter-spacing:.06em;color:#d4d4d8;font-weight:700}
+.fq-table-wrap td,.fq-table-wrap th{padding:8px 6px}.fq-table-wrap td:first-child,.fq-table-wrap th:first-child{padding-left:20px;width:39%;position:relative}.fq-table-wrap td:nth-child(2){font-size:12px;color:#d4d4d8}.fq-table-wrap td:last-child,.fq-table-wrap th:last-child{text-align:center;width:24%;padding-right:16px}
+.fq-table-wrap td:first-child button{border:0;background:none;text-align:left;display:grid;gap:3px;padding:0;min-height:49px;align-content:center;width:100%;font-size:13px}.fq-table-wrap small{letter-spacing:0;font-size:10px}
+.fq-table-wrap tr.fq-current{background:#000}.fq-current td:first-child::before{content:'';position:absolute;left:0;top:7px;bottom:7px;border-radius:4px;width:3px;background:#1d4ed8}
+.fq-priority{min-width:70px;min-height:28px}.fq-priority.fq-high{border-color:#a1a1aa}
+.fq-empty{padding:16px 20px;font-size:13px}
+.fq-callout{background:#000;border:1px solid #3f3f46;border-radius:9px;padding:12px 13px;display:grid;gap:5px;font-size:12px}.fq-callout small{font-size:10px;letter-spacing:0}.fq-list>.fq-callout{margin-top:auto;margin-bottom:14px}.fq-table-wrap{padding-bottom:22px}
+.fq-details>p{font-size:11px;margin-bottom:15px}
+.fq-timeline{margin:0;padding:0;list-style:none;display:grid;gap:14px;font-size:12px}.fq-timeline li{position:relative;margin:0;padding-left:15px;display:grid;gap:4px}.fq-timeline li::before{content:'';width:6px;height:6px;border-radius:50%;background:#d4d4d8;position:absolute;left:1px;top:5px}.fq-timeline li:first-child::before{background:#1d4ed8}.fq-timeline small{font-size:10px;letter-spacing:0}
+.fq-case{border-top:1px solid #3f3f46;margin:16px 0;display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:10px;font-size:12px}.fq-change,.fq-options button{font-size:11px;border-color:#3f3f46;background:transparent;min-height:32px}
+.fq-options,.fq-actions{display:flex;gap:8px;margin-bottom:12px}.fq-log{margin-top:4px;width:100%;min-height:43px;font-size:12px}.fq-form{border-top:1px solid #3f3f46}.fq-form p,.fq-form label{font-size:12px}
+@media(max-width:920px){.fq-grid{grid-template-columns:1fr}}@media(max-width:620px){.shell:has(.fig-queue-page)>main{padding-inline:14px}}
+
+@media(min-width:740px) and (max-width:920px){.shell:has(.fig-queue-page){grid-template-columns:152px minmax(0,1fr)}.shell:has(.fig-queue-page)>main{padding-inline:16px}.fig-queue-page .fig-topline{margin-inline:-16px;padding-inline:16px}.fq-grid{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:10px}.fq-panel{padding:13px 12px}.fq-table-wrap{margin-inline:-12px}.fq-table-wrap table{min-width:0}.fq-table-wrap td:first-child,.fq-table-wrap th:first-child{padding-left:12px}.fq-table-wrap td:last-child,.fq-table-wrap th:last-child{padding-right:6px}.fq-table-wrap td:nth-child(2),.fq-case{font-size:10px}.fq-priority{min-width:0;padding-inline:6px}.fq-filters{gap:4px}.fq-filters button{padding-inline:6px}.fq-change{padding-inline:5px}}
+.crm-choice-field{display:grid;gap:7px;font-size:12px;margin:12px 0}
+.crm-choice{position:relative;min-width:0}
+.crm-choice summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:38px;padding:8px 12px;border:1px solid #52525b;border-radius:7px;background:#18181b;color:#e4e4e7;font-weight:600;font-size:12px;cursor:pointer;list-style:none}
+.crm-choice summary::-webkit-details-marker{display:none}
+.crm-choice summary::after{content:'';width:7px;height:7px;transform:translateY(-2px) rotate(45deg);border-bottom:1.5px solid #d4d4d8;border-right:1.5px solid #d4d4d8;margin-right:3px}
+.crm-choice[open]>summary{border-color:#71717a;box-shadow:none}
+.crm-choice[open]>summary::after{transform:translateY(2px) rotate(225deg)}
+.crm-choice-panel{position:absolute;z-index:12;top:calc(100% + 6px);inset-inline:0;min-width:140px;display:grid;gap:4px;padding:5px;background:#27272a;border:1px solid #52525b;border-radius:8px;box-shadow:none;max-height:224px;overflow:auto}
+@supports ((backdrop-filter:blur(10px)) or (-webkit-backdrop-filter:blur(10px))){.crm-choice-panel{background:rgba(39,39,42,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}}
+.crm-choice:not([open])>.crm-choice-panel{display:none}
+.crm-choice-panel>button{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;padding:6px 9px;min-height:34px;border:1px solid transparent;background:transparent;font-size:12px;border-radius:4px}
+.crm-choice-panel>button:hover,.crm-choice-panel>button:focus-visible{background:#18181b}
+.crm-choice-panel>button[aria-pressed=true]{border-color:#3f3f46;background:#18181b;box-shadow:inset 2px 0 #1d4ed8}
+.crm-choice-panel>button[aria-pressed=true]::after{content:'';height:9px;width:5px;border:solid #9ab7ff;border-width:0 2px 2px 0;transform:rotate(45deg);margin-right:5px}
+.fq-case .crm-choice{min-width:96px}.fq-case .crm-choice-panel{inset-inline:auto 0}
+
+
+.fq-log-page .fq-form{margin:0;padding:20px;background:#27272a;border:1px solid #3f3f46;border-radius:15px;color:#e4e4e7}
+.fq-log-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.fq-log-head h2{margin:0}
+.fq-log-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.fq-log-page .fq-form label,.fq-log-page .crm-choice-field{display:grid;gap:7px;margin:0;font-size:12px}
+.fq-log-page .fq-form label>input,.fq-log-page .fq-form textarea,.fq-log-page .crm-choice summary{background:#000;border:1px solid #3f3f46;border-radius:7px;color:#e4e4e7;min-height:41px;width:100%;padding:9px 11px;font:500 13px var(--crm-copy)}
+.fq-log-page .fq-form textarea{min-height:124px;resize:vertical}.fq-log-page .fq-form textarea::placeholder{color:#a1a1aa}
+.fq-log-page .fq-form label>input:focus,.fq-log-page .fq-form textarea:focus,.fq-log-page .crm-choice summary:focus,.fq-log-page .crm-choice[open]>summary{border-color:#1d4ed8;outline:2px solid #1d4ed8;outline-offset:0;box-shadow:none}
+.fq-log-page .fq-form>p{margin:12px 0;color:#d4d4d8}.fq-log-page .fq-form>[role=alert]{color:#ffc9c9}
+@media(max-width:600px){.fq-log-fields{grid-template-columns:1fr}.fq-log-head{align-items:start}}
+
+.fq-details .fq-saved{margin-top:12px;background:#111b33;border:1px solid #294783;padding:12px 14px}
+.fq-saved-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px;color:#e4e4e7}
+.fq-saved-icon{width:23px;height:23px;border-radius:50%;display:grid;place-items:center;background:#1d4ed8;color:#fff;flex:none}
+.fq-saved-icon svg{width:15px;height:15px}
+.fq-saved-tag{background:#182b53;color:#dbe7ff;border:1px solid #37599c;border-radius:999px;padding:3px 8px;font-size:11px;margin-inline-start:auto}
+.fq-details .fq-saved>small{margin-top:7px;color:#d4d4d8;overflow-wrap:anywhere}
+
+.fq-report-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.fig-queue-page .fq-report-back{flex:none;min-height:36px;padding:7px 13px;border:1px solid #3f3f46;border-radius:8px;background:#18181b;color:#e4e4e7;font-size:12px}
+.fig-queue-page .fq-report-back:hover,.fig-queue-page .fq-report-back:focus-visible{border-color:#1d4ed8;outline:2px solid #1d4ed8;outline-offset:0}
+.fq-report-banner{display:flex;align-items:center;gap:9px;padding:14px;background:#27272a;border:1px solid #71717a;border-radius:10px;margin-bottom:16px;font-size:13px}
+.fq-report-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.fq-report-card{display:grid;gap:9px;padding:15px}.fq-report-card b{font-size:12px}.fq-report-card strong{font-size:27px}
+.fq-report-list ul{list-style:none;display:grid;gap:10px;padding:0;margin:14px 0 0}
+.fq-report-list li{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-radius:9px;border:1px solid #3f3f46;background:#000;padding:12px}
+.fq-report-list li div{min-width:0}.fq-report-list li small{display:block;margin-top:4px;color:#d4d4d8;overflow-wrap:anywhere}.fq-report-list p{color:#d4d4d8}
+@media(max-width:620px){.fq-report-head{align-items:flex-start;flex-direction:column}.fq-report-card{padding:9px}.fq-report-grid{gap:6px}}
+/* Type scale follows the Figma handoff; local system faces keep offline previews usable. */
+:root{--crm-copy:Inter,"Segoe UI",system-ui,sans-serif;--crm-display:Manrope,Inter,"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;font-family:var(--crm-copy);font-synthesis:none}
+body{font-family:var(--crm-copy);text-rendering:optimizeLegibility}
+h1,h2,h3,strong,b{font-family:var(--crm-display);font-weight:700}
+h1{letter-spacing:-.028em;line-height:1.12}h2{letter-spacing:-.016em;line-height:1.22}
+.shell button,.crm-choice summary{font-family:var(--crm-copy);font-weight:600}
+.fq-table-wrap td:first-child button,.fq-table-wrap td:nth-child(2),.fq-details>p,.fq-form label{font-size:13px}
+.fq-table-wrap small,.fq-callout small,.fq-timeline small{font-size:11px;line-height:1.45}
+.crm-choice-panel>button,.crm-choice summary{font-size:13px;line-height:1.4}
+.fig-chart text{font-family:var(--crm-copy);font-variant-numeric:tabular-nums}
+.shell:has(.ca-page)>main{padding:0 28px 30px;min-width:0;max-width:none}
+.shell:has(.ca-page)>main>header{display:none}
+.ca-page .fq-title{margin-bottom:0}
+.ca-card{background:#27272a;border:1px solid #3f3f46;border-radius:15px;padding:18px 20px 22px}
+.ca-card h2{font-size:20px;margin:0 0 14px}
+.ca-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:20px}
+.ca-search{margin:0;flex:0 1 340px}
+.ca-search input{padding:10px 12px;font:500 13px var(--crm-copy);border:1px solid #3f3f46;border-radius:7px;background:#000;color:#e4e4e7;min-height:39px;width:100%}
+.ca-search input::placeholder{color:#a1a1aa}
+.ca-choice summary{background:#27272a;border-color:#3f3f46}
+.ca-table-wrap{overflow:auto}
+.ca-card table{min-width:525px;table-layout:fixed;margin:0;color:#e4e4e7}
+.ca-card th,.ca-card td{padding:13px 8px;border-bottom:1px solid #3f3f46;text-align:left}
+.ca-card tr:last-child td{border-bottom:0}
+.ca-card th{font-size:10px;letter-spacing:.09em;color:#d4d4d8}
+.ca-card th:first-child,.ca-card td:first-child{width:22%;padding-left:0;font-variant-numeric:tabular-nums}
+.ca-card th:nth-child(2){width:24%}.ca-card th:last-child{width:23%;text-align:center}.ca-card td:last-child{text-align:center}
+.ca-card td{font-size:13px;line-height:1.45}
+.ca-badge{display:inline-grid;place-items:center;min-width:105px;background:#000;border:1px solid #3f3f46;border-radius:999px;padding:6px 10px;font-size:11px;text-align:center;white-space:nowrap}
+.ca-footnote,.ca-card [data-activity-empty]{margin:18px 0 0;font-size:12px;line-height:1.5;color:#d4d4d8}
+.ca-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:920px) and (min-width:741px){.shell:has(.ca-page){grid-template-columns:152px minmax(0,1fr)}}
+@media(max-width:740px){.shell:has(.ca-page)>main{padding-inline:15px}.ca-page .fig-topline{padding-inline:15px;margin-inline:-15px}.ca-card{padding:14px}}
+
+.shell:has(.ru-page)>main{padding:0 28px 26px;min-width:0;max-width:none}.shell:has(.ru-page)>main>header{display:none}.ru-page .fq-title{margin-bottom:0}
+.ru-grid{display:grid;grid-template-columns:minmax(0,1.33fr) minmax(0,1fr);gap:15px}.ru-card{background:#27272a;color:#e4e4e7;border:1px solid #3f3f46;border-radius:15px;padding:19px 20px;min-width:0;min-height:458px}
+.ru-card h2{font-size:20px;margin:0 0 10px}.ru-card p{margin:0 0 13px;font-size:12px;color:#d4d4d8}
+.ru-items{display:grid;gap:13px;margin:18px 0 35px}
+.ru-items button{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;min-height:72px;padding:12px 14px;background:#000;border:1px solid #3f3f46;border-radius:8px;position:relative}
+.ru-items button[aria-pressed=true]{border-color:#3356a9;box-shadow:0 0 9px #1d4ed84a}.ru-items button[aria-pressed=true]::before{position:absolute;content:'';left:-1px;top:7px;bottom:7px;width:3px;border-radius:3px;background:#1d4ed8}
+.ru-items b{display:block;font-size:13px}.ru-items small{font-size:11px;letter-spacing:0;margin-top:5px}
+.ru-pill{border:1px solid #3f3f46;border-radius:999px;min-width:80px;display:inline-grid;place-items:center;padding:5px 9px;text-align:center;white-space:nowrap;font-size:10px}
+.ru-hints p{font-size:11px}.ru-card form{margin:16px 0 0}.ru-card label,.ru-field{display:grid;gap:7px;margin:0 0 13px;font-size:12px}.ru-card label input,.ru-number,.ru-field summary{background:#000!important;border:1px solid #3f3f46;padding:9px 11px;border-radius:7px;font:500 13px var(--crm-copy);color:#e4e4e7;min-height:41px;width:100%}
+.ru-number{display:flex;align-items:center;padding:0 11px;gap:4px}.ru-number>input{width:4.25ch;min-width:2ch;max-width:7ch;border:0!important;min-height:39px!important;padding:3px 0!important}.ru-number>span{color:#d4d4d8}
+.ru-page .ru-number:focus-within,.ru-page [data-rule-form]>label>input[readonly]:focus{border-color:#1d4ed8;outline:2px solid #1d4ed8;outline-offset:0;box-shadow:none}.ru-page .ru-number>input[name=wait]:focus{outline:none;box-shadow:none}
+.ru-actions{display:flex;gap:9px;margin:18px 0 13px}.ru-actions>button{font-size:12px;min-width:95px}.ru-actions>button:not(.primary){background:transparent;border-color:#3f3f46}
+.ru-card .ru-note,.ru-card .ru-status{font-size:11px;line-height:1.5;margin:0 0 7px}.ru-card .ru-status{color:#b9ccff}.ru-card .ru-status[role=alert]{color:#ffc9c9}
+@media(max-width:900px) and (min-width:740px){.shell:has(.ru-page){grid-template-columns:151px minmax(0,1fr)}.shell:has(.ru-page)>main{padding-inline:16px}.ru-page .fig-topline{margin-inline:-16px;padding-inline:16px}.ru-grid{gap:10px}.ru-card{padding:14px}.ru-items button{padding:9px;min-height:60px}.ru-pill{min-width:0;padding-inline:6px}}
+@media(max-width:739px){.ru-grid{grid-template-columns:1fr}.ru-card{min-height:0}.shell:has(.ru-page)>main{padding-inline:15px}.ru-page .fig-topline{padding-inline:15px;margin-inline:-15px}}
+
+
+.ru-wait-field{display:grid;gap:7px;margin:0 0 13px}.ru-wait-field>label{margin:0}
+.ru-number>input[name=wait]{appearance:textfield;-moz-appearance:textfield;background:transparent;color:inherit;font:inherit;font-variant-numeric:tabular-nums;field-sizing:content}
+.ru-number>input[name=wait]::-webkit-inner-spin-button,.ru-number>input[name=wait]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.ru-stepper{display:flex;align-items:center;gap:3px;margin-inline-start:auto}
+.ru-page .ru-stepper>button.ru-step{display:grid;place-items:center;padding:0;flex:0 0 24px;width:24px;height:24px;min-width:0;min-height:0;border:1px solid #3f3f46;border-radius:5px;background:#18181b;color:#d4d4d8;box-shadow:none;cursor:pointer}
+.ru-stepper .ru-step svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.ru-page .ru-stepper>button.ru-step:hover,.ru-page .ru-stepper>button.ru-step:focus-visible{background:#1a2745;border-color:#1d4ed8;color:#e4e4e7}.ru-stepper>button.ru-step:focus-visible{outline:2px solid #6590ff;outline-offset:1px}</style><div id="app"></div><script>
+const overview=(updates=0,recorded=[],priorities={})=> {
+ const metric=[['Needs follow-up',18-updates,'6 high priority'],['Followed up',42+updates,'Customers contacted'],['Returned to site',11,'After follow-up'],['Orders after follow-up',5,'Last 7 days']];
+ const stages=[['Product viewed',860],['Added to cart',260],['Checkout started',144],['Order completed',92]];
+ const names=[['Sara Ahmadi','Checkout unfinished','2 days since checkout','High','Review checkout'],['Arman Karimi','Cart not purchased','3 days since last visit','Medium','Review cart'],['Nima Rezaei','Reorder window','14 days since delivery','Medium','Review last order']];
+ const caseIds=['sara','arman','nima'],rankScore={High:0,Medium:1,Low:2};
+ const pending=names.map((row,i)=>({id:caseIds[i],row:row.map((value,j)=>j===3&&Object.hasOwn(rankScore,priorities[caseIds[i]])?priorities[caseIds[i]]:value)})).filter(({id})=>!recorded.includes(id)).sort((a,b)=>rankScore[a.row[3]]-rankScore[b.row[3]]);
+ const highPriority=5+pending.filter(({row})=>row[3]==='High').length;
+ metric[0][2]=highPriority+' high priority';
+ const days=['Nov 27','Nov 28','Nov 29','Nov 30','Dec 1','Dec 2','Dec 3'];
+ const values=[4,5,7,4,9,6,7], returned=[0,1,1,2,1,3,3];
+ const x=i=>48+i*88,y=n=>162-14*n;
+ const line=a=>a.reduce((d,n,i)=>i?d+' C'+(x(i-1)+29)+' '+y(a[i-1])+' '+(x(i)-29)+' '+y(n)+' '+x(i)+' '+y(n):'M'+x(i)+' '+y(n),'');
+ return '<section class="fig-overview"><div class="fig-topline"><span>Workspace / Overview</span><div><span class="fig-badge">SAMPLE DATA</span><span class="fig-badge">Nov 27 &ndash; Dec 3</span></div></div><div class="fig-title"><div><p class="fig-kicker">WEEKLY PERFORMANCE</p><h1>Customer overview</h1><p>See who needs attention and what happened after follow-up.</p></div><button class="primary" type="button" data-action="Follow-up queue">Open follow-up queue</button></div>'+
+ '<div class="fig-metrics">'+metric.map(([k,n,foot],i)=>'<section class="fig-card"><div class="fig-card-top"><span>'+k+'</span><i aria-hidden="true">'+['NOW','7 DAYS','7 DAYS','7 DAYS'][i]+'</i></div><strong>'+n+'</strong><small>'+foot+'</small></section>').join('')+'</div>'+
+ '<div class="fig-analytics"><section class="fig-card"><div class="fig-card-top"><div><h2>Follow-up outcomes</h2><p>Daily unique customers · demo data</p></div><span class="fig-badge">Last 7 days</span></div><div class="fig-legend"><span>Followed up</span><span>Returned to site</span></div><svg class="fig-chart" viewBox="0 0 610 199" role="group" aria-label="Daily follow-ups and returns. Select a day for details."><defs><linearGradient id="trend-fill" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#1D4ED8" stop-opacity=".35"/><stop offset="1" stop-color="#1D4ED8" stop-opacity="0"/></linearGradient></defs>'+[0,2,4,6,8,10].map(n=>'<path d="M48 '+y(n)+' H589" stroke="#27272A" stroke-width="1" stroke-dasharray="3 4"/><text x="29" y="'+(y(n)+4)+'" text-anchor="end">'+n+'</text>').join('')+'<path d="'+line(values)+' L576 162 L48 162 Z" fill="url(#trend-fill)"/><path data-trend-guide d="M400 34V162" stroke="#71717a" stroke-dasharray="4 5"/><path class="fig-line" d="'+line(values)+'" fill="none" stroke="#1D4ED8" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round"/><path d="'+line(returned)+'" fill="none" stroke="#D4D4D8" stroke-width="2" stroke-dasharray="3 6" stroke-linecap="round"/>'+values.map((n,i)=>'<circle cx="'+x(i)+'" cy="'+y(n)+'" r="'+3+'" fill="'+'#6590ff'+'"/>').join('')+days.map((d,i)=>'<text x="'+x(i)+'" y="188" text-anchor="middle">'+d+'</text>').join('')+'<circle data-trend-dot cx="400" cy="36" r="5" fill="#e4e4e7"/><g data-trend-label transform="translate(415 0)"><rect x="0" y="18" width="153" height="44" rx="6" fill="#18181b" stroke="#3f3f46"/><text data-trend-date x="12" y="34">DEC 1 / PEAK DAY</text><text data-trend-count x="12" y="52">9 followed up · 1 returned</text></g>'+days.map((day,i)=>'<rect class="fig-trend-target" data-trend-day="'+day+'" data-x="'+x(i)+'" data-y="'+y(values[i])+'" data-followed="'+values[i]+'" data-returned="'+returned[i]+'" x="'+(x(i)-44)+'" y="18" width="88" height="175" rx="4" fill="transparent" role="button" tabindex="0" aria-pressed="'+(i===4)+'" aria-label="'+day+': '+values[i]+' followed up, '+returned[i]+' returned"/>').join('')+'</svg><p class="fig-footnote">A return is observed after contact; the chart does not show causation.</p></section>'+
+ '<section class="fig-card"><div class="fig-card-top"><div><h2>Purchase journey</h2><p>Distinct sessions · same 7-day window</p></div></div>'+stages.map(([k,n],i)=>'<div class="fig-stage"><span>'+k+'</span><strong>'+n+'</strong><div class="fig-track"><i style="width:'+Math.round(n/860*100)+'%;opacity:'+(1-i*.13)+'"></i></div></div>').join('')+'<p class="fig-drop"><b>36%</b><strong>CHECKOUT DROP-OFF</strong><span>52 of 144 did not complete</span></p></section></div>'+
+ '<section class="fig-card fig-table"><div class="fig-card-top"><div><h2>Needs attention now</h2><p>Highest-priority items in the follow-up queue.</p></div><button data-action="Follow-up queue" type="button">View full queue</button></div><div class="fig-table-scroll"><table><thead><tr>'+['CUSTOMER','REASON FOR FOLLOW-UP','TIME SINCE LAST ACTION','PRIORITY',''].map(k=>'<th scope="col">'+k+'</th>').join('')+'</tr></thead><tbody>'+(pending.length?pending.map(({id,row})=>'<tr>'+row.map((v,j)=>'<td>'+(j===3?'<span class="pill">'+v+'</span>':j===4?'<button data-action="'+id+'" type="button">'+v+'</button>':v)+'</td>').join('')+'</tr>').join(''):'<tr><td colspan="5">No remaining cases in this demo list.</td></tr>')+'</tbody></table></div></section><p class="fig-preview-note">SMART CRM / BRAND PALETTE PREVIEW / SAMPLE DATA</p></section>';
+};
+
+function bindOverviewChart(){
+ const activate=event=>{
+  if(!(event.target instanceof Element))return;
+  const day=event.target.closest('[data-trend-day]');
+  if(!day)return;
+  if(event.type==='keydown'){
+   if(event.key!=='Enter'&&event.key!==' ')return;
+   event.preventDefault();
+  }
+  const chart=day.closest('.fig-chart');
+  const x=Number(day.dataset.x),y=Number(day.dataset.y);
+  chart.querySelector('[data-trend-guide]').setAttribute('d','M'+x+' 34V162');
+  const dot=chart.querySelector('[data-trend-dot]');dot.setAttribute('cx',x);dot.setAttribute('cy',y);
+  chart.querySelector('[data-trend-label]').setAttribute('transform','translate('+(x>410?x-165:x+15)+' 0)');
+  chart.querySelector('[data-trend-date]').textContent=day.dataset.trendDay.toUpperCase()+(day.dataset.trendDay==='Dec 1'?' / PEAK DAY':'');
+  chart.querySelector('[data-trend-count]').textContent=day.dataset.followed+' followed up / '+day.dataset.returned+' returned';
+  chart.querySelectorAll('[data-trend-day]').forEach(el=>el.setAttribute('aria-pressed',String(el===day)));
+ };
+ document.addEventListener('pointerover',event=>{
+  if(event.pointerType==='mouse'||event.pointerType==='pen')activate(event);
+ });
+ document.addEventListener('click',activate);
+ document.addEventListener('keydown',activate);
+}
+
+
+function bindChoiceMenus(){
+ const close=(d,focus=false)=>{d.open=false;if(focus)d.querySelector('summary')?.focus();};
+ document.addEventListener('pointerdown',e=>{for(const d of document.querySelectorAll('details.crm-choice[open]'))if(!d.contains(e.target))close(d);});
+ document.addEventListener('keydown',e=>{if(e.key!=='Escape'||!(e.target instanceof Element))return;const d=e.target.closest('details.crm-choice[open]');if(d){e.preventDefault();close(d,true);}});
+ document.addEventListener('click',e=>{if(!(e.target instanceof Element))return;const btn=e.target.closest('button[data-choice]');if(!btn)return;const d=btn.closest('details.crm-choice');if(!d)return;const val=btn.dataset.choice;const input=d.querySelector('input[type="hidden"]');if(input)input.value=val;d.querySelector('.crm-choice-value').textContent=val;for(const item of d.querySelectorAll('button[data-choice]'))item.setAttribute('aria-pressed',String(item===btn));close(d,true);},true);
+}
+
+function queueCases(leads,rows,filter,priorities={}){
+ const followed=new Set(rows.map(row=>row.id)),score={High:0,Medium:1,Low:2};
+ return leads.filter(l=>filter==='Needs follow-up'?!followed.has(l.id):filter==='Followed up'?followed.has(l.id):filter==='Returned'||filter==='Report'?false:true).sort((a,b)=>(score[priorities[a.id]||a.priority]??3)-(score[priorities[b.id]||b.priority]??3));
+}
+const queueMarkup=({leads,rows,selected,filter,logging,error='',draft='',channel='Email',priorities={},editing=false})=>{
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const status=id=>rows.find(r=>r.id===id), rank=l=>priorities[l.id]||l.priority;
+ const filters=['Needs follow-up','Followed up','Returned'];
+ const list=queueCases(leads,rows,filter,priorities); if(list.length&&!list.some(lead=>lead.id===selected.id))selected=list[0];
+ const item=status(selected.id);
+ const short={sara:'Checkout unfinished',arman:'Cart not purchased',nima:'Reorder window'};
+ const hist=selected.id==='sara'?[['Started checkout','Dec 1 · 16:42'],['Added Espresso Blend to cart','Dec 1 · 16:39'],['Viewed product page','Dec 1 · 16:37']]:[[selected.event,selected.age]];
+ const action=(a,t,c='')=>'<button type="button" class="'+c+'" data-action="'+esc(a)+'">'+esc(t)+'</button>';
+ const rowsHtml=list.map(l=>'<tr'+(l.id===selected.id?' class="fq-current"':'')+'><td><button type="button" data-action="'+esc(l.id)+'" aria-pressed="'+(l.id===selected.id)+'"><b>'+esc(l.name)+'</b><small>'+esc(l.age)+'</small></button></td><td>'+esc(short[l.id]||l.reason)+'</td><td><span class="fq-priority'+(rank(l)==='High'?' fq-high':'')+'">'+esc(rank(l))+'</span></td></tr>').join('');
+
+ const choices=(id,label,current,options,field='')=>{
+  const valid=options.includes(current)?current:options[0];
+  return '<details class="crm-choice">'+(field?'<input type="hidden" name="'+esc(field)+'" value="'+esc(valid)+'">':'')+'<summary aria-labelledby="'+id+'-label '+id+'-value"><span id="'+id+'-value" class="crm-choice-value">'+esc(valid)+'</span></summary><div class="crm-choice-panel" role="group" aria-label="'+esc(label)+' options">'+options.map(v=>'<button type="button" data-choice="'+esc(v)+'"'+(field?'':' data-action="rank:'+esc(v)+'"')+' aria-pressed="'+(v===valid)+'">'+esc(v)+'</button>').join('')+'</div></details>';
+ };
+ if(filter==='Report'){
+  const records=rows.flatMap(r=>{const lead=leads.find(l=>l.id===r.id);return lead?[{...r,name:lead.name}]:[];});
+  const cards=[['Needs follow-up',leads.length-records.length],['Followed up',records.length],['Returned to site',0]];
+  const stats=cards.map(([label,value])=>'<div class="fq-panel fq-report-card"><b>'+esc(label)+'</b><strong>'+value+'</strong></div>').join('');
+  const items=records.map(r=>'<li><div><b>'+esc(r.name)+'</b><small>'+esc(r.channel)+' &middot; '+esc(r.note)+'</small></div><span class="fq-saved-tag">Awaiting reply</span></li>').join('');
+  const message=records.length?'<div class="fq-report-banner"><span class="fq-saved-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="m4 8 2.5 2.5L12 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Follow-up saved &middot; Awaiting reply</b></div>':'';
+  return '<section class="fig-queue-page fq-report-page"><div class="fig-topline"><span>Workspace / Follow-up queue</span><div><span class="fig-badge">SAMPLE DATA</span></div></div><header class="fq-title fq-report-head"><div><h1>'+(records.length?'Follow-up recorded':'Follow-up report')+'</h1><p>A return or order must be recorded separately.</p></div>'+action('filter:'+(records.length?'Followed up':'Needs follow-up'),'Back to queue','fq-report-back')+'</header>'+message+'<div class="fq-report-grid" aria-label="Queue summary">'+stats+'</div><section class="fq-panel fq-report-list"><h2>Followed up</h2>'+(items?'<ul>'+items+'</ul>':'<p>No follow-ups recorded yet. Log a manual follow-up from the queue to see it here.</p>')+'</section></section>';
+ }
+ if(logging&&!item&&list.some(lead=>lead.id===selected.id)){
+  return '<section class="fig-queue-page fq-log-page"><div class="fig-topline"><span>Workspace / Follow-up queue</span><div><span class="fig-badge">SAMPLE DATA</span></div></div><header class="fq-title"><h1>Log manual follow-up</h1><p>Record a contact that took place outside this dashboard.</p></header><form class="fq-panel fq-form"><div class="fq-log-head"><h2>Follow-up for '+esc(selected.name)+'</h2><span class="fig-badge">MANUAL LOG</span></div><div class="fq-log-fields"><div class="crm-choice-field"><span id="channel-label">Channel</span>'+choices('channel','Channel',channel,['Email','Phone','Audio','Other'],'channel')+'</div><label>Outcome<input value="Contacted - Awaiting reply" readonly></label></div><label>Note<textarea name="note" required placeholder="Asked whether anything blocked checkout. No reply yet.">'+esc(draft)+'</textarea></label><p>This records outreach only. No message is sent.</p><p id="error" role="alert"'+(error?'':' hidden')+'>'+esc(error)+'</p><div class="fq-actions"><button class="primary" type="submit">Save follow-up</button>'+action('cancel','Cancel')+'</div></form></section>';
+ }
+ return '<section class="fig-queue-page"><div class="fig-topline"><span>Workspace / Follow-up queue</span><div><span class="fig-badge">SAMPLE DATA</span></div></div><header class="fq-title fq-report-head"><div><h1>Follow-up queue</h1><p>Work the highest-priority cases and review the evidence.</p></div>' + action('filter:Report','Follow-up Report','fq-report-back') + '</header><div class="fq-grid">'+
+ '<section class="fq-panel fq-list"><h2>Priority queue</h2><div class="fq-filters" role="group" aria-label="Queue status">'+filters.map(x=>'<button type="button" aria-pressed="'+(x===filter)+'" data-action="filter:'+esc(x)+'">'+esc(x)+'</button>').join('')+'</div>'+
+ '<div class="fq-table-wrap"><table><thead><tr><th scope="col">CUSTOMER</th><th scope="col">REASON</th><th scope="col">PRIORITY</th></tr></thead><tbody>'+rowsHtml+'</tbody></table>'+(!rowsHtml?'<p class="fq-empty">'+(filter===filters[2]?'No observed returns in these sample cases.':'No cases in this view.')+'</p>':'')+'</div>'+
+ '<div class="fq-callout"><b>Anonymous product views stay in activity only.</b><small>No case is created from an anonymous visit.</small></div></section>'+
+ (!list.length?'<section class="fq-panel fq-details"><h2>Customer details</h2><p>No case selected in this view.</p></section>':'<section class="fq-panel fq-details"><h2>'+esc(selected.name)+'</h2><p>Known customer · Contact allowed</p><div class="fq-callout"><small>WHY THIS CASE IS IN THE QUEUE</small><b>'+esc(selected.reason)+'</b>'+(selected.id==='sara'?'<small>Reason for not buying: unknown</small>':'')+'</div><h3>Activity history</h3><ol class="fq-timeline">'+hist.map(([label,date])=>'<li><b>'+esc(label)+'</b><small>'+esc(date)+'</small></li>').join('')+'</ol>'+
+ '<div class="fq-case"><b id="case-rank-label">Case priority</b>'+choices('case-rank','Case priority',rank(selected),['High','Medium','Low'])+'</div>'+  (item?'<div class="fq-callout fq-saved" role="status"><div class="fq-saved-head"><span class="fq-saved-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="m4 8 2.5 2.5L12 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Follow-up recorded</b><span class="fq-saved-tag">Awaiting reply</span></div><small>'+esc(item.channel)+': '+esc(item.note)+'</small></div>':action('log','Log manual follow-up','primary fq-log'))+'</section>')+'</div></section>';
+};
+
+const events=[
+ ['Dec 3 · 17:20','Anonymous visitor','Viewed product page','No follow-up','Product views',true],
+ ['Dec 3 · 11:10','Nima Rezaei','Reorder window reached','Queued','Reorder windows',true],
+ ['Dec 1 · 16:42','Sara Ahmadi','Started checkout','Queued after 48h','Checkout events',false],
+ ['Dec 1 · 16:39','Sara Ahmadi','Added to cart','Event only','Cart events',false],
+ ['Dec 1 · 16:37','Sara Ahmadi','Viewed product page','Event only','Product views',false],
+];
+const activityMenu=(kind,label,options)=>'<details class="crm-choice ca-choice"><summary aria-label="'+label+'"><span class="crm-choice-value">'+options[0]+'</span></summary><div class="crm-choice-panel" role="group" aria-label="'+label+'">'+options.map((v,i)=>'<button type="button" aria-pressed="'+(i===0)+'" data-choice="'+v+'" data-activity-filter="'+kind+'">'+v+'</button>').join('')+'</div></details>';
+const activityMarkup=()=>'<section class="ca-page"><div class="fig-topline"><span>Workspace / Customer activity</span><div><span class="fig-badge">SAMPLE DATA</span></div></div><header class="fq-title"><h1>Customer activity</h1><p>Inspect store events, including activity that never enters the queue.</p></header><section class="ca-card"><h2>Event log</h2><div class="ca-toolbar"><label class="ca-search"><span class="ca-sr">Search known customers</span><input type="search" autocomplete="off" placeholder="Search known customers…" data-activity-search></label>'+activityMenu('type','Filter by event type',['All event types','Product views','Cart events','Checkout events','Reorder windows'])+activityMenu('window','Filter by date',['Last 7 days','Last 24 hours'])+'</div><div class="ca-table-wrap"><table><thead><tr><th scope="col">TIME</th><th scope="col">CUSTOMER</th><th scope="col">EVENT</th><th scope="col">FOLLOW-UP STATUS</th></tr></thead><tbody>'+events.map(([time,customer,event,status,type,recent])=>'<tr data-log-type="'+type+'" data-log-known="'+(customer==='Anonymous visitor'?'':customer)+'" data-log-recent="'+recent+'"><td>'+time+'</td><td><b>'+customer+'</b></td><td>'+event+'</td><td><span class="ca-badge">'+status+'</span></td></tr>').join('')+'</tbody></table></div><p data-activity-empty role="status" hidden>No events match these filters.</p><p class="ca-footnote">Anonymous visits are not attached to a person’s profile.</p></section></section>';
+function filterActivityRows(rows,query,type,window){
+ const phrase=query.trim().toLocaleLowerCase();
+ return rows.map(row=>(!phrase||row.known.toLocaleLowerCase().includes(phrase))&&(type==='All event types'||type===row.type)&&(window!=='Last 24 hours'||row.recent));
+}
+function bindActivity(){
+ const update=page=>{
+  const rows=[...page.querySelectorAll('tr[data-log-type]')];
+  const controls=[...page.querySelectorAll('[data-activity-filter][aria-pressed=true]')];
+  const active=kind=>controls.find(x=>x.dataset.activityFilter===kind)?.dataset.choice;
+  const visible=filterActivityRows(rows.map(row=>({known:row.dataset.logKnown,type:row.dataset.logType,recent:row.dataset.logRecent==='true'})),page.querySelector('[data-activity-search]').value,active('type'),active('window'));
+  rows.forEach((r,i)=>r.hidden=!visible[i]);
+  page.querySelector('[data-activity-empty]').hidden=visible.some(Boolean);
+ };
+ document.addEventListener('input',e=>{const t=e.target;if(t instanceof Element&&t.matches('[data-activity-search]'))update(t.closest('.ca-page'));});
+ document.addEventListener('click',e=>{const t=e.target;if(t instanceof Element&&t.closest('[data-activity-filter]'))update(t.closest('.ca-page'));});
+}
+
+
+const rulesKey='smart-crm-demo-rules-v1';
+const defaultRules=[
+ {id:'checkout',title:'Checkout unfinished',editor:'Edit checkout rule',trigger:'Checkout started',wait:48,unit:'hours',phrase:'after checkout starts',priority:'High',close:'Purchase completed'},
+ {id:'cart',title:'Cart not purchased',editor:'Edit cart rule',trigger:'Added to cart',wait:72,unit:'hours',phrase:'without purchase',priority:'Medium',close:'Purchase completed'},
+ {id:'reorder',title:'Reorder window',editor:'Edit reorder rule',trigger:'Order delivered',wait:14,unit:'days',phrase:'after delivery for coffee',priority:'Medium',close:'New order placed'}
+];
+const rulesEsc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const priorityChoices=['High','Medium','Low'];
+const closeChoices=['Purchase completed','New order placed','Closed manually'];
+function editDemoRule(rule,input){
+ const wait=Number(input.wait), max=rule.unit==='days'?365:8760;
+ if(!Number.isInteger(wait)||wait<1||wait>max)return {error:'Enter a whole number between 1 and '+max+' '+rule.unit+'.'};
+ if(!priorityChoices.includes(input.priority)||!closeChoices.includes(input.close))return {error:'Choose a valid priority and closing condition.'};
+ return {value:{...rule,wait,priority:input.priority,close:input.close}};
+}
+function loadDemoRules(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(rulesKey)||'{}');
+  return defaultRules.map(rule=>editDemoRule(rule,saved?.[rule.id]||{}).value||{...rule});
+ }catch{return defaultRules.map(rule=>({...rule}));}
+}
+const rulesMenu=(id,label,current,options)=>'<div class="ru-field"><span id="'+id+'-label">'+label+'</span><details class="crm-choice"><input type="hidden" name="'+id+'" value="'+rulesEsc(current)+'"><summary aria-labelledby="'+id+'-label '+id+'-value"><span class="crm-choice-value" id="'+id+'-value">'+rulesEsc(current)+'</span></summary><div class="crm-choice-panel" role="group" aria-label="'+label+' options">'+options.map(v=>'<button type="button" data-choice="'+rulesEsc(v)+'" aria-pressed="'+String(v===current)+'">'+rulesEsc(v)+'</button>').join('')+'</div></details></div>';
+const rulePanels=(rows,id,message='',failure=false)=>{
+ const selected=rows.find(r=>r.id===id)||rows[0];
+ const list=rows.map(r=>'<button type="button" data-rule-id="'+r.id+'" aria-pressed="'+String(r.id===selected.id)+'"><span><b>'+rulesEsc(r.title)+'</b><small>'+r.wait+' '+r.unit+' '+rulesEsc(r.phrase)+'</small></span><span class="ru-pill">'+rulesEsc(r.priority)+' · On</span></button>').join('');
+ return '<div class="ru-grid"><section class="ru-card ru-list"><h2>Default rules</h2><p>Demo settings only. Changes do not recalculate the sample queue.</p><div class="ru-items">'+list+'</div><div class="ru-hints"><p>Only eligible contacts can enter the queue.</p><p>A manual priority change affects only that case.</p></div></section><section class="ru-card"><h2>'+rulesEsc(selected.editor)+'</h2><form data-rule-form data-rule="'+selected.id+'"><label>Trigger<input value="'+rulesEsc(selected.trigger)+'" readonly></label><div class="ru-wait-field"><label for="ru-wait">Wait time</label><div class="ru-number"><input id="ru-wait" aria-describedby="ru-wait-unit" type="number" min="1" max="'+(selected.unit==='days'?365:8760)+'" step="1" required name="wait" value="'+selected.wait+'"><span id="ru-wait-unit">'+selected.unit+'</span><div class="ru-stepper"><button type="button" class="ru-step" data-wait-step="up" aria-label="Increase wait time"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 7.5 6 4l3.5 3.5"/></svg></button><button type="button" class="ru-step" data-wait-step="down" aria-label="Decrease wait time"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button></div></div></div>'+rulesMenu('priority','Default priority',selected.priority,priorityChoices)+rulesMenu('close','Close this case when',selected.close,closeChoices)+'<div class="ru-actions"><button class="primary" type="submit">Save rule</button><button type="button" data-rule-cancel>Cancel</button></div><p class="ru-note">Changing a rule does not send any messages.</p><p class="ru-status" role="'+(failure?'alert':'status')+'"'+(message?'':' hidden')+'>'+rulesEsc(message)+'</p></form></section></div>';
+};
+const rulesMarkup=()=>'<section class="ru-page"><div class="fig-topline"><span>Workspace / Follow-up rules</span><div><span class="fig-badge">SAMPLE DATA</span></div></div><header class="fq-title"><h1>Follow-up rules</h1><p>Decide when a case opens, how urgent it is, and when it closes.</p></header><div data-rule-panels>'+rulePanels(loadDemoRules(),'checkout')+'</div></section>';
+function bindRules(){
+ let memo=null;
+ const current=()=>memo||loadDemoRules();
+ const update=(page,id,msg='',failure=false)=>{page.querySelector('[data-rule-panels]').innerHTML=rulePanels(current(),id,msg,failure);};
+ document.addEventListener('click',e=>{
+  if(!(e.target instanceof Element))return;
+  const step=e.target.closest('.ru-page [data-wait-step]');
+  if(step){
+   const field=step.closest('.ru-number')?.querySelector('input[name=wait]');
+   if(field){
+    const before=field.value;
+    if(step.dataset.waitStep==='up')field.stepUp();else field.stepDown();
+    if(field.value!==before)field.dispatchEvent(new Event('input',{bubbles:true}));
+   }
+   return;
+  }
+  const click=e.target.closest('[data-rule-id],[data-rule-cancel]');
+  if(!click)return;
+  const page=click.closest('.ru-page');
+  const id=click.dataset.ruleId||page.querySelector('[data-rule-form]').dataset.rule;
+  update(page,id,click.hasAttribute('data-rule-cancel')?'Unsaved changes discarded.':'');
+  page.querySelector('[data-rule-id="'+id+'"]')?.focus();
+ });
+ document.addEventListener('submit',e=>{
+  if(!(e.target instanceof HTMLFormElement)||!e.target.matches('[data-rule-form]'))return;
+  e.preventDefault();e.stopPropagation();
+  const page=e.target.closest('.ru-page'),id=e.target.dataset.rule,rows=current(),rule=rows.find(x=>x.id===id);
+  if(!rule)return;
+  const outcome=editDemoRule(rule,Object.fromEntries(new FormData(e.target)));
+  if(outcome.error){const status=page.querySelector('.ru-status');status.hidden=false;status.setAttribute('role','alert');status.textContent=outcome.error;return;}
+  memo=rows.map(x=>x.id===id?outcome.value:x);
+  let msg='Rule saved in this browser. No messages sent.';
+  try{localStorage.setItem(rulesKey,JSON.stringify(Object.fromEntries(memo.map(x=>[x.id,x]))));}catch{msg='Rule saved for this session only. No messages sent.';}
+  update(page,id,msg);
+  page.querySelector('.ru-status')?.scrollIntoView({block:'nearest'});
+ },true);
+}
+
+bindChoiceMenus();
+bindOverviewChart();
+bindActivity();
+bindRules();
+
+                                                                                                               
+                                                                
+const leads         = [
+ {id:'sara',name:'Sara Ahmadi',priority:'High',reason:'Checkout unfinished for 48 hours',event:'Checkout started',age:'2 days ago'},
+ {id:'arman',name:'Arman Karimi',priority:'Medium',reason:'Cart left open for 72 hours',event:'Added to cart',age:'3 days ago'},
+ {id:'nima',name:'Nima Rezaei',priority:'Medium',reason:'14 days since delivery',event:'Order delivered',age:'14 days ago'},
+];
+function record(rows           , followUp         )            {
+ if(!followUp.note.trim() || !followUp.channel || rows.some(row=>row.id===followUp.id)) return rows;
+ return [...rows,{...followUp,note:followUp.note.trim()}];
+}
+function counts(rows           ) {
+ const followed=leads.filter(lead=>rows.some(row=>row.id===lead.id)).length;
+ return {pending:leads.length-followed,followed,returned:1};
+}
+
+const app=document.querySelector('#app');
+const pages=['Overview','Follow-up queue','Customer activity','Follow-up rules'];
+const previewLogKey='smart-crm-preview-follow-ups-v1';function restorePreviewLogs(){try{const list=JSON.parse(localStorage.getItem(previewLogKey)||'[]');if(!Array.isArray(list))return [];const seen=new Set();return list.filter(r=>r&&leads.some(l=>l.id===r.id)&&!seen.has(r.id)&&typeof r.note==='string'&&r.note.trim()&&['Email','Phone','Audio','Other'].includes(r.channel)&&seen.add(r.id));}catch{return [];}}let page='Overview',selected=leads[0],rows=restorePreviewLogs(),logging=false,filter='Needs follow-up',priorities={},editing=false;
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const existing=id=>rows.find(r=>r.id===id);
+function act(label,action,cls=''){return '<button type="button" class="'+cls+'" data-action="'+esc(action)+'">'+esc(label)+'</button>'}
+const panel=x=>'<section class="panel">'+x+'</section>';
+function render(){if(page===pages[1]){const visible=queueCases(leads,rows,filter,priorities);if(visible.length&&!visible.some(lead=>lead.id===selected.id))selected=visible[0];}
+ if(!page){app.innerHTML='<main class="login">'+panel('<small>SMART CRM / FIGMA MATCH</small><h1>Follow up with<br>the right customers.</h1><p>Know who needs attention and why.</p>')+panel('<small>DAYBREAK COFFEE</small><h2>Manager workspace</h2><p>Sample customers only. No credentials required.</p>'+act('Enter demo workspace','Overview','primary'))+'</main>';return;}
+ const c=counts(rows);
+ let body='';
+ if(page===pages[0]){
+body=overview(rows.length,rows.map(row=>row.id),priorities);
+ } else if(page===pages[1]){body=queueMarkup({leads,rows,selected,filter,logging,priorities,editing}); }else if(page===pages[2]){body=activityMarkup();
+ }else{
+body=rulesMarkup();
+ }
+ app.innerHTML='<div class="shell"><aside><strong class="crm-brand"><span class="crm-logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3 12h4l2.4-5 3.5 10 2.6-5H21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Smart CRM</strong><small>DAYBREAK COFFEE</small><nav aria-label="Main navigation">'+pages.map(p=>act(p,p,p===page?'primary':'')).join('')+'</nav>'+act('Restart demo','restart')+'</aside><main><header><small>WORKSPACE / FIGMA MATCH</small><h1>'+page+'</h1></header>'+body+'</main></div>';
+}
+app.addEventListener('click',e=>{const a=e.target.closest('[data-action]')?.dataset.action;if(!a)return;
+ if(a.startsWith('filter:')){filter=a.slice(7);logging=false;editing=false;}else if(a==='priority'){editing=!editing;}else if(a.startsWith('rank:')){priorities[selected.id]=a.slice(5);editing=false;}else if(pages.includes(a)){page=a;logging=false;editing=false;if(page===pages[1]&&filter==='Report')filter='Needs follow-up';}
+ else if(a==='restart'){page='';rows=[];selected=leads[0];filter='All cases';logging=false;}
+ else if(a==='log'){logging=true;}else if(a==='cancel'){logging=false;}else if(a==='clear'){filter='All cases';}
+ else {const l=leads.find(l=>l.id===a);if(l){page=pages[1];filter='Needs follow-up';selected=l;logging=false;}}
+ render();if(a==='log')app.querySelector('textarea')?.focus();else if(pages.includes(a)){const h=app.querySelector('h1');h.tabIndex=-1;h.focus();}
+});
+app.addEventListener('change',e=>{if(e.target.id==='filter'){filter=e.target.value;render();app.querySelector('#filter').focus();}});
+app.addEventListener('submit',e=>{e.preventDefault();const latest=restorePreviewLogs();const data=new FormData(e.target),next=record(latest,{id:selected.id,channel:String(data.get('channel')),note:String(data.get('note'))});if(next===latest&&latest.some(row=>row.id===selected.id)){rows=latest;filter='Followed up';logging=false;render();return;}if(next===latest){const p=app.querySelector('#error');p.hidden=false;p.textContent='Add a note before saving.';return;}try{localStorage.setItem(previewLogKey,JSON.stringify(next));}catch{const error=app.querySelector('#error');error.hidden=false;error.textContent='This browser could not save the follow-up. Your note is still here. Try again.';return;}rows=next;filter='Followed up';logging=false;render();const p=app.querySelector('[role=status]');p.tabIndex=-1;p.focus();});
+render();
+</script></html>

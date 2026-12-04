@@ -1,0 +1,34 @@
+
+/* Type scale follows the Figma handoff; local system faces keep offline previews usable. */
+:root{--crm-copy:Inter,"Segoe UI",system-ui,sans-serif;--crm-display:Manrope,Inter,"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;font-family:var(--crm-copy);font-synthesis:none}
+body{font-family:var(--crm-copy);text-rendering:optimizeLegibility}
+h1,h2,h3,strong,b{font-family:var(--crm-display);font-weight:700}
+h1{letter-spacing:-.028em;line-height:1.12}h2{letter-spacing:-.016em;line-height:1.22}
+.shell button,.crm-choice summary{font-family:var(--crm-copy);font-weight:600}
+.fq-table-wrap td:first-child button,.fq-table-wrap td:nth-child(2),.fq-details>p,.fq-form label{font-size:13px}
+.fq-table-wrap small,.fq-callout small,.fq-timeline small{font-size:11px;line-height:1.45}
+.crm-choice-panel>button,.crm-choice summary{font-size:13px;line-height:1.4}
+.fig-chart text{font-family:var(--crm-copy);font-variant-numeric:tabular-nums}
+.shell:has(.ca-page)>main{padding:0 28px 30px;min-width:0;max-width:none}
+.shell:has(.ca-page)>main>header{display:none}
+.ca-page .fq-title{margin-bottom:0}
+.ca-card{background:#27272a;border:1px solid #3f3f46;border-radius:15px;padding:18px 20px 22px}
+.ca-card h2{font-size:20px;margin:0 0 14px}
+.ca-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:20px}
+.ca-search{margin:0;flex:0 1 340px}
+.ca-search input{padding:10px 12px;font:500 13px var(--crm-copy);border:1px solid #3f3f46;border-radius:7px;background:#000;color:#e4e4e7;min-height:39px;width:100%}
+.ca-search input::placeholder{color:#a1a1aa}
+.ca-choice summary{background:#27272a;border-color:#3f3f46}
+.ca-table-wrap{overflow:auto}
+.ca-card table{min-width:525px;table-layout:fixed;margin:0;color:#e4e4e7}
+.ca-card th,.ca-card td{padding:13px 8px;border-bottom:1px solid #3f3f46;text-align:left}
+.ca-card tr:last-child td{border-bottom:0}
+.ca-card th{font-size:10px;letter-spacing:.09em;color:#d4d4d8}
+.ca-card th:first-child,.ca-card td:first-child{width:22%;padding-left:0;font-variant-numeric:tabular-nums}
+.ca-card th:nth-child(2){width:24%}.ca-card th:last-child{width:23%;text-align:center}.ca-card td:last-child{text-align:center}
+.ca-card td{font-size:13px;line-height:1.45}
+.ca-badge{display:inline-grid;place-items:center;min-width:105px;background:#000;border:1px solid #3f3f46;border-radius:999px;padding:6px 10px;font-size:11px;text-align:center;white-space:nowrap}
+.ca-footnote,.ca-card [data-activity-empty]{margin:18px 0 0;font-size:12px;line-height:1.5;color:#d4d4d8}
+.ca-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:920px) and (min-width:741px){.shell:has(.ca-page){grid-template-columns:152px minmax(0,1fr)}}
+@media(max-width:740px){.shell:has(.ca-page)>main{padding-inline:15px}.ca-page .fig-topline{padding-inline:15px;margin-inline:-15px}.ca-card{padding:14px}}

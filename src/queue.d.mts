@@ -1,0 +1,3 @@
+export function queueMarkup(args:{leads:{id:string; name:string; priority:string; reason:string; event:string; age:string}[]; rows:{id:string; channel:string; note:string}[]; selected:{id:string; name:string; priority:string; reason:string; event:string; age:string};filter:string;logging:boolean;error?:string;draft?:string;channel?:string;priorities?:Record<string,string>;editing?:boolean;apiMode?:boolean;outcomeError?:string}):string;
+export function bindChoiceMenus(): void;
+export function queueCases<T extends {id:string;priority:string}>(leads:T[],rows:{id:string}[],filter:string,priorities?:Record<string,string>):T[];

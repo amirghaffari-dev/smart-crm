@@ -1,0 +1,9 @@
+node_modules/
+dist/
+data/
+.env*
+*.sqlite*
+*.db
+*.log
+/.portfolio-qa.mjs
+/linkedin-draft.txt
